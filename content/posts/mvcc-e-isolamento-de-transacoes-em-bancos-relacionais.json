@@ -1,0 +1,61 @@
+{
+  "slug": "mvcc-e-isolamento-de-transacoes-em-bancos-relacionais",
+  "topicSlug": "como-funciona-banco-de-dados",
+  "title": "MVCC na prática: como bancos leem e escrevem ao mesmo tempo sem travar consultas",
+  "subtitle": "Por trás do controle de concorrência multiversão no PostgreSQL e no MySQL InnoDB — snapshots, níveis de isolamento e o papel do VACUUM.",
+  "summary": "Entenda como o Controle de Concorrência Multiversão (MVCC) garante leituras consistentes sem bloquear escritas, e por que versões antigas de linhas exigem limpeza periódica.",
+  "publishedAt": "2026-12-24",
+  "readingTimeMinutes": 5,
+  "tags": ["MVCC", "Transações ACID", "PostgreSQL", "MySQL"],
+  "featured": false,
+  "keyTakeaways": [
+    "No MVCC, leitores nunca bloqueiam escritores e escritores nunca bloqueiam leitores.",
+    "Cada transação enxerga um retrato consistente (snapshot) dos dados de acordo com seu nível de isolamento.",
+    "Atualizações e exclusões mantêm versões antigas das linhas temporariamente, exigindo processos de limpeza como o VACUUM no PostgreSQL ou purge no InnoDB."
+  ],
+  "sections": [
+    {
+      "heading": "O problema dos bloqueios tradicionais em bancos concorrentes",
+      "paragraphs": [
+        "Em sistemas com milhares de usuários simultâneos, travar uma tabela inteira durante um relatório analítico enquanto outros clientes tentam atualizar pedidos derrubaria a aplicação. Para evitar esse gargalo, bancos modernos como PostgreSQL e MySQL (com o motor InnoDB) adotam o Controle de Concorrência Multiversão (MVCC)."
+      ]
+    },
+    {
+      "heading": "Como funcionam múltiplas versões e snapshots",
+      "paragraphs": [
+        "Em vez de sobrescrever uma linha diretamente no instante de um UPDATE, o banco cria uma nova versão daquela linha marcada com metadados da transação responsável. Consultas iniciadas antes da confirmação (COMMIT) continuam lendo a versão anterior válida dentro do seu snapshot, sem esperar pelo término da escrita."
+      ],
+      "bulletPoints": [
+        "Read Committed: cada comando dentro da transação enxerga dados confirmados até o momento daquele comando.",
+        "Repeatable Read: toda a transação enxerga o estado congelado do banco no início da transação.",
+        "Serializable: garante que o resultado de transações paralelas equivalha a uma execução em série, detectando conflitos de escrita."
+      ]
+    },
+    {
+      "heading": "O custo oculto: tuplas mortas, Undo Logs e VACUUM",
+      "paragraphs": [
+        "Manter versões antigas traz responsabilidade operacional. No PostgreSQL, as versões obsoletas permanecem na própria página da tabela como 'tuplas mortas' até serem recicladas pelo processo de VACUUM (e autovacuum). Já no InnoDB do MySQL, versões anteriores ficam registradas em undo logs separados e são descartadas por threads de purge assim que nenhuma transação ativa precisar mais daquele histórico."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Chapter 13.1. Introduction to Multi-Version Concurrency Control (MVCC)",
+      "publisher": "PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/current/mvcc-intro.html",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "title": "Chapter 13.2. Transaction Isolation",
+      "publisher": "PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "title": "InnoDB Multi-Versioning — MySQL 8.4 Reference Manual",
+      "publisher": "Oracle / MySQL",
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/innodb-multi-versioning.html",
+      "verifiedAt": "2026-12-24"
+    }
+  ]
+}

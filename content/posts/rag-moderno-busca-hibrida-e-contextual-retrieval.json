@@ -1,0 +1,64 @@
+{
+  "slug": "rag-moderno-busca-hibrida-e-contextual-retrieval",
+  "topicSlug": "como-funciona-ia",
+  "title": "RAG moderno na prática: busca híbrida, reranking e Contextual Retrieval",
+  "subtitle": "Por que apenas fatiar PDFs e consultar vetores gera alucinações — e como pipelines modernos combinam contexto, BM25 e reordenamento.",
+  "summary": "Entenda como funciona a Geração Aumentada por Recuperação (RAG) em sistemas de produção e conheça técnicas como Contextual Retrieval, busca híbrida e avaliação de contexto suficiente.",
+  "publishedAt": "2026-12-24",
+  "readingTimeMinutes": 5,
+  "tags": ["RAG", "Embeddings", "Busca Híbrida", "Engenharia de IA"],
+  "featured": false,
+  "keyTakeaways": [
+    "O RAG clássico sofre quando trechos isolados (chunks) perdem o contexto do documento original.",
+    "Combinar busca semântica por vetores com busca lexical (BM25) evita falhas em códigos, siglas e nomes exatos.",
+    "Etapas de reranking e verificação de 'contexto suficiente' reduzem drasticamente respostas inventadas antes da geração final."
+  ],
+  "sections": [
+    {
+      "heading": "Onde o RAG simples costuma falhar",
+      "paragraphs": [
+        "Na arquitetura básica de Retrieval-Augmented Generation (RAG), documentos são divididos em blocos menores (chunks), convertidos em embeddings e buscados por similaridade de cosseno no momento da pergunta. Embora funcione bem em protótipos, esse fluxo apresenta pontos cegos importantes em produção.",
+        "Quando um parágrafo isolado diz apenas 'a receita cresceu 5% no trimestre', o vetor sozinho não preserva de qual empresa ou período aquele número trata. Além disso, buscas puramente vetoriais têm dificuldade para localizar identificadores exatos, códigos de erro ou referências específicas."
+      ]
+    },
+    {
+      "heading": "Contextual Retrieval e busca híbrida (Vetores + BM25)",
+      "paragraphs": [
+        "Para resolver a perda de contexto semântico, pesquisas da Anthropic sobre Contextual Retrieval propõem gerar uma breve explicação situacional antes de indexar cada trecho — situando o documento, a seção e a entidade a que o bloco pertence.",
+        "Ao combinar esses embeddings contextualizados com busca lexical tradicional (como BM25) e fusão de rankings, o sistema captura tanto a intenção semântica quanto termos literais críticos."
+      ],
+      "bulletPoints": [
+        "Embeddings contextualizados preservam referências globais do documento dentro de cada fragmento.",
+        "BM25 garante precisão em números de série, siglas técnicas e comandos exatos.",
+        "Prompt caching reduz o custo computacional de enriquecer milhares de blocos durante a indexação."
+      ]
+    },
+    {
+      "heading": "Reranking e o critério de contexto suficiente",
+      "paragraphs": [
+        "Recuperar 20 ou 50 trechos candidatos é apenas metade do caminho. Modelos de reranking (cross-encoders) reavaliam a relevância real entre a pergunta e cada candidato, enviando apenas os fragmentos mais fortes para a janela do LLM.",
+        "Estudos do Google Research destacam ainda o conceito de 'contexto suficiente': sistemas confiáveis precisam saber identificar quando os documentos recuperados não respondem à pergunta, evitando que o modelo preencha lacunas com suposições."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Contextual retrieval in AI systems",
+      "publisher": "Anthropic Research",
+      "url": "https://www.anthropic.com/research/contextual-retrieval",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "title": "Deeper insights into retrieval augmented generation: The role of sufficient context",
+      "publisher": "Google Research",
+      "url": "https://research.google/blog/deeper-insights-into-retrieval-augmented-generation-the-role-of-sufficient-context/",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "title": "What is Retrieval-Augmented Generation (RAG)?",
+      "publisher": "Google Cloud",
+      "url": "https://cloud.google.com/use-cases/retrieval-augmented-generation",
+      "verifiedAt": "2026-12-24"
+    }
+  ]
+}

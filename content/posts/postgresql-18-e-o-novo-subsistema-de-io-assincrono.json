@@ -1,0 +1,61 @@
+{
+  "slug": "postgresql-18-e-o-novo-subsistema-de-io-assincrono",
+  "topicSlug": "como-funciona-banco-de-dados",
+  "title": "PostgreSQL 18: como o I/O assíncrono, UUIDv7 e B-Tree skip scan aceleram o banco",
+  "subtitle": "Uma das maiores evoluções arquiteturais recentes do PostgreSQL traz leituras paralelas sem bloqueio, identificadores ordenados por tempo e avanços em índices.",
+  "summary": "Conheça as principais novidades técnicas do PostgreSQL 18, incluindo o novo subsistema de I/O assíncrono (AIO), geração nativa de UUIDv7, colunas virtuais e skip scan em índices B-Tree.",
+  "publishedAt": "2026-12-24",
+  "readingTimeMinutes": 5,
+  "tags": ["PostgreSQL", "AIO", "UUIDv7", "Performance"],
+  "featured": true,
+  "coverImage": {
+    "src": "/images/postgresql-18-e-o-novo-subsistema-de-io-assincrono.jpg",
+    "alt": "Diagrama editorial minimalista em verde esmeralda mostrando fluxos paralelos de dados entrando em blocos de armazenamento representando I/O assíncrono no PostgreSQL 18",
+    "caption": "Subsistema de I/O assíncrono permite enfileirar múltiplas leituras de disco em paralelo."
+  },
+  "keyTakeaways": [
+    "O subsistema de I/O assíncrono (AIO) permite disparar várias leituras em disco simultaneamente, acelerando varreduras sequenciais e operações de VACUUM.",
+    "A função nativa uuidv7() gera identificadores globais ordenados por timestamp, reduzindo fragmentação em índices B-Tree.",
+    "O suporte a skip scan em índices B-Tree compostos permite aproveitar índices multi-coluna mesmo quando a primeira coluna não está no filtro WHERE."
+  ],
+  "sections": [
+    {
+      "heading": "Por que o I/O assíncrono muda o jogo nas leituras em disco",
+      "paragraphs": [
+        "Historicamente, o PostgreSQL dependia fortemente do cache do sistema operacional e de chamadas síncronas de leitura: quando uma página não estava em memória, o processo aguardava a resposta do disco antes de avançar para a próxima requisição.",
+        "Com o novo subsistema de Asynchronous I/O (AIO) introduzido no PostgreSQL 18 — com suporte a worker processes multiplataforma e io_uring no Linux — o banco consegue enfileirar várias requisições de leitura em paralelo, entregando ganhos expressivos de vazão em sequential scans, bitmap heap scans e rotinas de VACUUM."
+      ]
+    },
+    {
+      "heading": "UUIDv7 nativo e Skip Scan em índices compostos",
+      "paragraphs": [
+        "Além da camada de armazenamento, a versão 18 resolveu dois gargalos clássicos enfrentados por equipes de engenharia no dia a dia:"
+      ],
+      "bulletPoints": [
+        "Função uuidv7(): combina aleatoriedade com prefixo temporal crescente, evitando a inserção aleatória dispersa do UUIDv4 que fragmentava páginas B-Tree e degradava cache.",
+        "B-Tree Skip Scan: índices compostos (ex.: status, criado_em) agora podem acelerar consultas que filtram apenas colunas posteriores quando a coluna inicial possui baixa cardinalidade.",
+        "Colunas geradas virtuais: passam a ser calculadas sob demanda na leitura por padrão, economizando espaço em disco."
+      ]
+    },
+    {
+      "heading": "Atualizações mais rápidas e segurança moderna por padrão",
+      "paragraphs": [
+        "Para operações em produção, o pg_upgrade passou a preservar estatísticas do otimizador de consultas entre versões principais, eliminando a queda brusca de performance logo após um upgrade enquanto o ANALYZE ainda não rodou. O PostgreSQL 18 também passou a habilitar checksums de dados por padrão no initdb e introduziu suporte nativo a autenticação OAuth 2.0."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "PostgreSQL 18 Released!",
+      "publisher": "PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/about/news/postgresql-18-released-3142/",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "title": "PostgreSQL 18 Release Notes",
+      "publisher": "PostgreSQL Official Documentation",
+      "url": "https://www.postgresql.org/docs/18/release-18.html",
+      "verifiedAt": "2026-12-24"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "slug": "dns-sobre-https-doh-como-criptografar-consultas-de-rede",
+  "topicSlug": "dicas-de-informatica",
+  "title": "DNS sobre HTTPS (DoH): como proteger sua navegação contra espionagem e redirecionamentos",
+  "subtitle": "Entenda por que o DNS tradicional expõe os sites que você acessa mesmo em conexões HTTPS e como ativar resolução criptografada no navegador ou sistema.",
+  "summary": "Saiba como funciona o protocolo DNS over HTTPS (DoH, RFC 8484), o que ele protege em redes Wi-Fi públicas e quais cuidados observar em redes corporativas.",
+  "publishedAt": "2026-12-24",
+  "readingTimeMinutes": 4,
+  "tags": ["DNS", "DoH", "Privacidade", "Redes"],
+  "featured": true,
+  "coverImage": {
+    "src": "/images/dns-sobre-https-doh-como-criptografar-consultas-de-rede.jpg",
+    "alt": "Diagrama editorial minimalista em âmbar dourado mostrando um túnel criptografado ligando um dispositivo a um servidor DNS seguro sobre rede protegida",
+    "caption": "Encapsulamento de consultas DNS dentro do tráfego HTTPS na porta 443."
+  },
+  "keyTakeaways": [
+    "Mesmo quando um site usa HTTPS, a consulta DNS tradicional (porta 53) trafega em texto puro por padrão.",
+    "O DoH (RFC 8484) encapsula consultas DNS em conexões HTTPS na porta 443, impedindo leitura e adulteração no caminho.",
+    "Navegadores modernos permitem escolher entre proteção padrão (com fallback) ou proteção máxima para evitar vazamentos em redes públicas."
+  ],
+  "sections": [
+    {
+      "heading": "A brecha silenciosa antes do HTTPS começar",
+      "paragraphs": [
+        "Quando você digita o endereço de um banco ou portal no navegador, o sistema primeiro precisa perguntar a um servidor DNS qual é o endereço IP correspondente. No DNS clássico (UDP/TCP na porta 53), essa pergunta e sua resposta viajam sem criptografia.",
+        "Isso significa que qualquer roteador intermediário, rede Wi-Fi pública maliciosa ou provedor consegue observar quais domínios você consulta — e até adulterar respostas para redirecionar seu tráfego antes mesmo que o cadeado HTTPS entre em ação."
+      ]
+    },
+    {
+      "heading": "Como o DNS sobre HTTPS (DoH) resolve o problema",
+      "paragraphs": [
+        "Padronizado pela IETF na RFC 8484, o DNS over HTTPS envia a consulta DNS encapsulada dentro de uma conexão HTTPS comum pela porta 443, utilizando criptografia TLS entre o seu dispositivo e um provedor confiável (como Cloudflare 1.1.1.1 ou outros resolvers compatíveis)."
+      ],
+      "bulletPoints": [
+        "Confidencialidade: observadores na rede local não conseguem ler quais domínios estão sendo resolvidos.",
+        "Integridade: a assinatura TLS impede que atacantes em Wi-Fi público injetem endereços IP falsos (DNS spoofing).",
+        "Mescla de tráfego: por usar a porta 443, o tráfego DNS se confunde com requisições web HTTPS comuns."
+      ]
+    },
+    {
+      "heading": "Como configurar com segurança no dia a dia",
+      "paragraphs": [
+        "Navegadores como Firefox, Chrome e Edge, além de sistemas operacionais recentes (Windows 11, macOS, Android e iOS), já trazem suporte nativo a DNS criptografado nas configurações de privacidade ou rede.",
+        "Vale atenção em ambientes corporativos ou escolares: como o DoH contorna o DNS local do roteador, filtros internos de intranet podem deixar de responder se o resolvedor externo não conhecer endereços privados. Nesses casos, prefira o modo automático/padrão ou utilize o endpoint DoH indicado pela equipe de TI."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "DNS over HTTPS — Cloudflare 1.1.1.1 Docs",
+      "publisher": "Cloudflare",
+      "url": "https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "title": "RFC 8484: DNS Queries over HTTPS (DoH)",
+      "publisher": "IETF Datatracker",
+      "url": "https://datatracker.ietf.org/doc/html/rfc8484",
+      "verifiedAt": "2026-12-24"
+    }
+  ]
+}

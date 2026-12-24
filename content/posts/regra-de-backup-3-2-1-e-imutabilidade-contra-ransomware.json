@@ -1,0 +1,63 @@
+{
+  "slug": "regra-de-backup-3-2-1-e-imutabilidade-contra-ransomware",
+  "topicSlug": "dicas-de-informatica",
+  "title": "Regra de backup 3-2-1 e cópias imutáveis: como sobreviver a falhas de disco e ransomware",
+  "subtitle": "Por que apenas sincronizar arquivos na nuvem não é backup — e como isolar cópias de segurança contra sequestro digital e erros humanos.",
+  "summary": "Aprenda a aplicar a estratégia 3-2-1 recomendada por agências de cibersegurança, entendendo a diferença entre sincronização em nuvem e backups offline ou imutáveis.",
+  "publishedAt": "2026-12-24",
+  "readingTimeMinutes": 4,
+  "tags": ["Backup", "Ransomware", "Segurança Digital", "Boas Práticas"],
+  "featured": false,
+  "keyTakeaways": [
+    "Sincronização automática em nuvem replica também arquivos apagados ou criptografados por ransomware.",
+    "A regra 3-2-1 exige 3 cópias dos dados, em 2 mídias diferentes, com pelo menos 1 cópia fora do local físico principal.",
+    "Backups modernos precisam de desconexão (offline/air-gapped) ou imutabilidade para impedir que invasores destruam sua recuperação."
+  ],
+  "sections": [
+    {
+      "heading": "Por que pastas sincronizadas não substituem um backup real",
+      "paragraphs": [
+        "Serviços como Google Drive, OneDrive e Dropbox são excelentes ferramentas de produtividade e sincronização entre dispositivos. No entanto, se um malware de ransomware criptografar os arquivos do seu computador ou se você apagar uma pasta por engano, a sincronização envia a alteração destrutiva para a nuvem quase imediatamente.",
+        "Embora alguns serviços ofereçam histórico de versões por tempo limitado, depender apenas de sincronização contínua deixa seus dados vulneráveis caso credenciais principais da conta sejam comprometidas."
+      ]
+    },
+    {
+      "heading": "A arquitetura da regra 3-2-1 na prática",
+      "paragraphs": [
+        "Recomendada por guias oficiais como o #StopRansomware da CISA e orientações do NCSC britânico, a regra 3-2-1 cria camadas independentes para que nenhuma falha isolada cause perda definitiva:"
+      ],
+      "bulletPoints": [
+        "3 cópias no total: seus arquivos originais em uso mais duas cópias de segurança independentes.",
+        "2 tipos de mídia distintos: por exemplo, o SSD interno do notebook e um HD externo ou servidor NAS separado.",
+        "1 cópia fora do local (off-site): armazenada fisicamente distante ou em nuvem isolada, protegendo contra incêndios, furtos ou picos elétricos."
+      ]
+    },
+    {
+      "heading": "O reforço indispensável: cópias offline, imutáveis e testes de restauração",
+      "paragraphs": [
+        "Ataques modernos procuram propositalmente pastas de rede e sistemas de backup conectados antes de exibir o pedido de resgate. Por isso, mantenha pelo menos uma cópia fisicamente desconectada após a atualização (offline) ou configurada com retenção imutável (WORM — Write-Once-Read-Many), que impede alterações ou exclusões até o fim do prazo definido.",
+        "Por fim, valide periodicamente o processo de restauração em um arquivo ou pasta de teste: um backup que nunca foi restaurado é apenas uma hipótese."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "#StopRansomware Guide",
+      "publisher": "CISA (Cybersecurity & Infrastructure Security Agency)",
+      "url": "https://www.cisa.gov/stopransomware/ransomware-guide",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "title": "Data Backup Options (CISA Publication)",
+      "publisher": "CISA (Cybersecurity & Infrastructure Security Agency)",
+      "url": "https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "title": "Mitigating malware and ransomware attacks",
+      "publisher": "NCSC (National Cyber Security Centre)",
+      "url": "https://www.ncsc.gov.uk/guidance/mitigating-malware-and-ransomware-attacks",
+      "verifiedAt": "2026-12-24"
+    }
+  ]
+}

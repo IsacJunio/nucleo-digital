@@ -1,0 +1,62 @@
+{
+  "slug": "como-funciona-o-model-context-protocol-mcp",
+  "topicSlug": "como-funciona-ia",
+  "title": "Model Context Protocol (MCP): como agentes de IA se conectam a ferramentas e dados",
+  "subtitle": "Inspirado no LSP dos editores de código, o protocolo aberto padroniza como modelos acessam arquivos, bancos de dados e APIs externas com segurança.",
+  "summary": "Entenda a arquitetura Host-Client-Server do Model Context Protocol (MCP), suas primitivas (Tools, Resources e Prompts) e por que ele se tornou o padrão para integrar agentes de IA.",
+  "publishedAt": "2026-12-24",
+  "readingTimeMinutes": 5,
+  "tags": ["MCP", "Agentes de IA", "Protocolos", "Arquitetura"],
+  "featured": true,
+  "coverImage": {
+    "src": "/images/como-funciona-o-model-context-protocol-mcp.jpg",
+    "alt": "Diagrama editorial minimalista em azul celeste mostrando um nó central conectado a três módulos de ferramentas e dados representando o protocolo MCP",
+    "caption": "Arquitetura modular Host-Client-Server para conexão padronizada entre modelos e ferramentas."
+  },
+  "keyTakeaways": [
+    "Antes do MCP, cada aplicação de IA exigia conectores proprietários separados para cada ferramenta ou fonte de dados.",
+    "O protocolo adota uma arquitetura Host-Client-Server sobre JSON-RPC 2.0, com transportes locais (stdio) e remotos (HTTP/SSE).",
+    "Servidores MCP expõem três primitivas principais: Resources (leitura de contexto), Tools (ações executáveis) e Prompts (fluxos guiados), sempre sob consentimento do usuário."
+  ],
+  "sections": [
+    {
+      "heading": "O fim das integrações sob medida (problema M×N)",
+      "paragraphs": [
+        "À medida que assistentes de IA evoluíram de chats isolados para agentes capazes de consultar repositórios, bancos de dados e APIs, surgiu um gargalo clássico: conectar M aplicações de IA a N serviços exigia M×N adaptadores diferentes.",
+        "O Model Context Protocol (MCP), lançado originalmente pela Anthropic como padrão aberto, aplica ao ecossistema de IA uma ideia semelhante ao Language Server Protocol (LSP): um único protocolo universal que desacopla o aplicativo de IA dos servidores que fornecem contexto e ações."
+      ]
+    },
+    {
+      "heading": "Arquitetura Host, Client e Server na prática",
+      "paragraphs": [
+        "A especificação técnica do MCP divide o sistema em três papéis com fronteiras rígidas de isolamento e segurança:"
+      ],
+      "bulletPoints": [
+        "Host: o aplicativo principal que o usuário opera (como uma IDE ou cliente desktop), responsável por permissões e orquestração do modelo.",
+        "Client: componente interno do Host que mantém uma conexão isolada 1:1 com um servidor específico.",
+        "Server: processo leve local (via stdio) ou serviço remoto (via Streamable HTTP) que expõe dados e capacidades de forma padronizada sobre mensagens JSON-RPC 2.0."
+      ]
+    },
+    {
+      "heading": "Resources, Tools, Prompts e segurança por padrão",
+      "paragraphs": [
+        "Um servidor MCP disponibiliza três tipos de primitivas: Resources (arquivos, registros e cargas de dados somente leitura), Tools (funções que executam ações reais, como rodar consultas ou abrir chamados) e Prompts (modelos de interação reutilizáveis).",
+        "Como ferramentas podem modificar sistemas reais, o protocolo determina que o Host exija consentimento explícito do usuário antes de autorizar chamadas sensíveis e mantenha sessões isoladas entre servidores distintos."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Architecture overview — Model Context Protocol",
+      "publisher": "Model Context Protocol",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "title": "Introducing the Model Context Protocol",
+      "publisher": "Anthropic",
+      "url": "https://www.anthropic.com/news/model-context-protocol",
+      "verifiedAt": "2026-12-24"
+    }
+  ]
+}
