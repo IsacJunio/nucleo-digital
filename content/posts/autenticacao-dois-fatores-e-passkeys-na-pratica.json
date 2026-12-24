@@ -1,0 +1,49 @@
+{
+  "slug": "autenticacao-dois-fatores-e-passkeys-na-pratica",
+  "topicSlug": "dicas-de-informatica",
+  "title": "2FA e Passkeys: como blindar suas contas contra invasões e phishing",
+  "subtitle": "Guia direto ao ponto sobre por que senhas sozinhas não bastam e como migrar para aplicativos autenticadores e chaves de acesso.",
+  "summary": "Entenda a diferença prática entre SMS, aplicativos autenticadores (TOTP) e Passkeys, e siga um checklist rápido para proteger e-mail, GitHub e contas bancárias.",
+  "publishedAt": "2026-12-24",
+  "readingTimeMinutes": 3,
+  "tags": ["Segurança Digital", "2FA", "Passkeys", "Boas Práticas"],
+  "featured": false,
+  "keyTakeaways": [
+    "Reutilizar senhas entre serviços é a causa mais comum de invasões em cascata após vazamentos.",
+    "Prefira aplicativos autenticadores ou Passkeys em vez de códigos por SMS sempre que possível.",
+    "Passkeys usam criptografia de chave pública vinculada ao domínio real do site, neutralizando páginas falsas de phishing."
+  ],
+  "sections": [
+    {
+      "heading": "Por que SMS já não é o ideal para 2FA",
+      "paragraphs": [
+        "Embora ter 2FA por SMS seja melhor do que nada, mensagens de texto podem ser interceptadas em golpes de troca de chip (SIM swapping). Aplicativos autenticadores geram códigos temporários offline direto no seu dispositivo."
+      ]
+    },
+    {
+      "heading": "Como as Passkeys eliminam o phishing clássico",
+      "paragraphs": [
+        "Diferente de uma senha digitada, uma Passkey funciona com um par de chaves criptográficas: a chave privada nunca sai do seu aparelho (protegida por biometria ou PIN) e só assina o login se o domínio do site for exatamente o legítimo."
+      ],
+      "bulletPoints": [
+        "Ative primeiro nas contas críticas: e-mail principal, gerenciador de senhas e GitHub.",
+        "Guarde seus códigos de recuperação (backup codes) em local seguro e offline.",
+        "Mantenha o sistema operacional e o navegador sempre atualizados."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Turn On Multifactor Authentication (MFA)",
+      "publisher": "CISA (Cybersecurity & Infrastructure Security Agency)",
+      "url": "https://www.cisa.gov/secure-our-world/turn-mfa",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "title": "Passkeys: Passwordless Authentication",
+      "publisher": "FIDO Alliance",
+      "url": "https://fidoalliance.org/passkeys/",
+      "verifiedAt": "2026-12-24"
+    }
+  ]
+}

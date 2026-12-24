@@ -1,0 +1,60 @@
+{
+  "slug": "como-funcionam-indices-b-tree-em-bancos-de-dados",
+  "topicSlug": "como-funciona-banco-de-dados",
+  "title": "Como funcionam os índices B-Tree que deixam consultas SQL instantâneas",
+  "subtitle": "Por que buscar 1 registro entre milhões leva milissegundos com um índice bem desenhado — e qual o custo oculto nas escritas.",
+  "summary": "Descubra como bancos relacionais como PostgreSQL e MySQL organizam índices B-Tree em disco para evitar varreduras completas de tabela e quando criar ou evitar um índice.",
+  "publishedAt": "2026-12-24",
+  "readingTimeMinutes": 5,
+  "tags": ["PostgreSQL", "MySQL", "Índices", "Performance"],
+  "featured": true,
+  "coverImage": {
+    "src": "/images/indices-banco-de-dados.jpg",
+    "alt": "Ilustração editorial minimalista em verde esmeralda representando nós balanceados de uma árvore B-Tree de banco de dados",
+    "caption": "Estrutura hierárquica balanceada que reduz drasticamente leituras em disco."
+  },
+  "keyTakeaways": [
+    "Sem índice, o banco precisa fazer um Sequential Scan (ler toda a tabela linha por linha).",
+    "Índices B-Tree mantêm chaves ordenadas em uma árvore balanceada, permitindo buscas em tempo logarítmico.",
+    "Todo índice acelera leituras (SELECT), mas adiciona custo de armazenamento e manutenção em INSERT, UPDATE e DELETE."
+  ],
+  "sections": [
+    {
+      "heading": "Por que varrer a tabela inteira não escala",
+      "paragraphs": [
+        "Quando uma tabela cresce para milhões de linhas, buscar um usuário pelo e-mail sem índice obriga o SGBD a ler todas as páginas de dados em disco. Isso satura I/O, memória cache e aumenta drasticamente a latência."
+      ]
+    },
+    {
+      "heading": "A lógica por trás da árvore B-Tree",
+      "paragraphs": [
+        "Uma B-Tree (árvore balanceada) organiza os valores indexados em ordem crescente divididos em nós de página. Para localizar um valor entre 10 milhões de registros, o banco normalmente percorre apenas 3 ou 4 níveis até chegar ao ponteiro exato da linha."
+      ],
+      "bulletPoints": [
+        "Excelente para comparações de igualdade (=) e intervalos (<, >, BETWEEN).",
+        "Acelera cláusulas ORDER BY quando a ordem bate com o índice.",
+        "É o tipo de índice padrão tanto no PostgreSQL quanto no MySQL (InnoDB)."
+      ]
+    },
+    {
+      "heading": "Quando criar — e quando evitar — novos índices",
+      "paragraphs": [
+        "Crie índices nas colunas usadas com frequência em WHERE, JOIN e chaves estrangeiras. Evite indexar colunas com pouquíssimos valores distintos (como booleanos isolados) ou criar dezenas de índices redundantes em tabelas com altíssimo volume de escrita."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Index Types — PostgreSQL Official Documentation",
+      "publisher": "PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/current/indexes-types.html",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "title": "How MySQL Uses Indexes — MySQL 8.4 Reference Manual",
+      "publisher": "Oracle / MySQL",
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/mysql-indexes.html",
+      "verifiedAt": "2026-12-24"
+    }
+  ]
+}

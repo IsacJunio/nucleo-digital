@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "como-funciona-ia",
+    "title": "Como funciona a IA",
+    "shortTitle": "IA",
+    "description": "Explicações claras sobre modelos de linguagem, agentes autônomos, treinamento, inferência e avanços reais em inteligência artificial.",
+    "accentColor": "#0284c7",
+    "active": true,
+    "generateImages": "auto",
+    "maxPostsPerRun": 2,
+    "allowedDomains": [],
+    "keywords": [
+      "inteligência artificial",
+      "LLM",
+      "transformers",
+      "agentes de IA",
+      "machine learning"
+    ]
+  },
+  {
+    "slug": "como-funciona-banco-de-dados",
+    "title": "Como funciona banco de dados",
+    "shortTitle": "Bancos de Dados",
+    "description": "Fundamentos e arquitetura de bancos relacionais (MySQL, PostgreSQL) e NoSQL (MongoDB): índices, transações ACID, replicação e performance.",
+    "accentColor": "#059669",
+    "active": true,
+    "generateImages": "auto",
+    "maxPostsPerRun": 2,
+    "allowedDomains": [],
+    "keywords": [
+      "banco de dados",
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB",
+      "índices B-Tree",
+      "ACID"
+    ]
+  },
+  {
+    "slug": "dicas-de-informatica",
+    "title": "Dicas de informática",
+    "shortTitle": "Informática",
+    "description": "Guias práticos de segurança digital, sistemas operacionais, redes, backup, produtividade e boas práticas para o dia a dia.",
+    "accentColor": "#d97706",
+    "active": true,
+    "generateImages": "auto",
+    "maxPostsPerRun": 2,
+    "allowedDomains": [],
+    "keywords": [
+      "segurança digital",
+      "dicas de informática",
+      "Windows",
+      "Linux",
+      "redes",
+      "produtividade"
+    ]
+  }
+]

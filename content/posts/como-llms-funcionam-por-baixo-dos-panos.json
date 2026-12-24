@@ -1,0 +1,60 @@
+{
+  "slug": "como-llms-funcionam-por-baixo-dos-panos",
+  "topicSlug": "como-funciona-ia",
+  "title": "Como os Modelos de Linguagem (LLMs) entendem texto e geram respostas",
+  "subtitle": "Da quebra em tokens ao mecanismo de atenção dos Transformers: o essencial para entender como a IA moderna opera na prática.",
+  "summary": "Entenda como modelos de linguagem transformam frases em números, calculam relações de contexto via arquitetura Transformer e preveem cada palavra seguinte com precisão.",
+  "publishedAt": "2026-12-24",
+  "readingTimeMinutes": 4,
+  "tags": ["LLM", "Transformers", "Tokens", "Fundamentos de IA"],
+  "featured": true,
+  "coverImage": {
+    "src": "/images/como-llms-funcionam.jpg",
+    "alt": "Ilustração editorial minimalista de nós neurais e conexões luminosas representando camadas de atenção em IA",
+    "caption": "Representação visual do fluxo de atenção em arquiteturas Transformer."
+  },
+  "keyTakeaways": [
+    "LLMs não leem palavras inteiras: primeiro quebram o texto em subunidades chamadas tokens e as convertem em vetores numéricos.",
+    "A arquitetura Transformer usa autoatenção (self-attention) para relacionar cada token com todos os outros da janela de contexto.",
+    "A geração de resposta acontece token por token, escolhendo a continuação mais provável e coerente com o contexto."
+  ],
+  "sections": [
+    {
+      "heading": "1. Tokenização e Embeddings: traduzindo linguagem em matemática",
+      "paragraphs": [
+        "Antes de processar qualquer pergunta, um modelo de linguagem divide o texto em pedaços menores chamados tokens — que podem ser palavras curtas, radicais ou pontuações. Cada token é convertido em um vetor numérico (embedding) que captura nuances semânticas."
+      ]
+    },
+    {
+      "heading": "2. O papel do mecanismo de autoatenção (Transformer)",
+      "paragraphs": [
+        "Introduzida no artigo seminal 'Attention Is All You Need', a arquitetura Transformer permite que o modelo analise todas as posições da frase em paralelo, pesando quais palavras anteriores são mais relevantes para interpretar cada termo atual."
+      ],
+      "bulletPoints": [
+        "Resolve ambiguidades de contexto (ex.: 'banco' de sentar vs. 'banco' de dados).",
+        "Permite escalar o treinamento em GPUs/TPUs modernas com alto paralelismo.",
+        "Sustenta janelas de contexto longas capazes de analisar documentos e códigos inteiros."
+      ]
+    },
+    {
+      "heading": "3. Inferência: previsão probabilística guiada por contexto",
+      "paragraphs": [
+        "Ao responder, o modelo calcula uma distribuição de probabilidades para o próximo token e repete o ciclo até concluir a resposta. Ajustes como temperatura e instruções de sistema controlam o equilíbrio entre criatividade e precisão factual."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Attention Is All You Need (Paper original dos Transformers)",
+      "publisher": "arXiv / Google Research",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "title": "Documentação oficial da Gemini API",
+      "publisher": "Google AI for Developers",
+      "url": "https://ai.google.dev/gemini-api/docs",
+      "verifiedAt": "2026-12-24"
+    }
+  ]
+}
