@@ -1,0 +1,70 @@
+{
+  "slug": "postgresql-19-novidades-repack-autovacuum-e-replicacao-logica",
+  "topicSlug": "como-funciona-banco-de-dados",
+  "title": "PostgreSQL 19: REPACK sem bloqueio, autovacuum paralelo e consistência em réplicas",
+  "subtitle": "Lançada em novembro de 2026, a nova versão principal facilita manutenção sem downtime, estabiliza planos de consulta e traz read-your-writes nativo para standbys.",
+  "summary": "Conheça as principais novidades técnicas do PostgreSQL 19: comando REPACK (CONCURRENTLY), extensão pg_plan_advice, autovacuum paralelo de índices, WAIT FOR LSN e replicação lógica simplificada.",
+  "publishedAt": "2026-12-24",
+  "readingTimeMinutes": 5,
+  "tags": ["PostgreSQL", "Replicação", "Autovacuum", "Performance"],
+  "featured": false,
+  "coverImage": {
+    "src": "/images/postgresql-19-novidades-repack-autovacuum-e-replicacao-logica.jpg",
+    "alt": "Diagrama editorial minimalista em verde esmeralda mostrando blocos fragmentados sendo compactados em um armazenamento central organizado e replicados em paralelo para duas réplicas sincronizadas",
+    "caption": "No PostgreSQL 19, compactação de tabelas sem bloqueio e replicação sincronizada simplificam operações em larga escala."
+  },
+  "keyTakeaways": [
+    "O comando REPACK (CONCURRENTLY) recupera espaço desperdiçado (bloat) e reordena tabelas sem bloquear leituras ou escritas.",
+    "O comando WAIT FOR LSN permite consistência read-your-writes em réplicas standby ao aguardar o replay do WAL até o LSN necessário.",
+    "Autovacuum ganha workers paralelos para índices, nova priorização por pontuação e novas views de diagnóstico como pg_stat_lock e pg_stat_autovacuum_scores."
+  ],
+  "sections": [
+    {
+      "heading": "Manutenção sem paradas: REPACK e planos estáveis",
+      "paragraphs": [
+        "Lançado em 19 de novembro de 2026 pelo PostgreSQL Global Development Group, o PostgreSQL 19 ataca dores antigas de operação em escala. Tabelas com alto volume de atualizações e exclusões acumulam espaço morto (bloat), exigindo historicamente comandos como VACUUM FULL ou CLUSTER — eficazes, porém com bloqueios severos.",
+        "O novo comando REPACK resolve esse problema recuperando espaço e reordenando os dados conforme um índice. Usando REPACK (CONCURRENTLY), a operação ocorre sem travar leituras nem escritas simultâneas na aplicação. Para quem sofre com regressões súbitas no otimizador, a nova extensão pg_plan_advice (acompanhada por pg_stash_advice) permite orientar e estabilizar planos de execução por identificador de consulta sem precisar alterar o código da aplicação."
+      ]
+    },
+    {
+      "heading": "Autovacuum paralelo e observabilidade ampliada",
+      "paragraphs": [
+        "Em bancos movimentados, manter o autovacuum em dia sempre foi crítico. O PostgreSQL 19 traz uma combinação de automação e visibilidade mais fina:"
+      ],
+      "bulletPoints": [
+        "Vacuum paralelo de índices no autovacuum, controlado por autovacuum_max_parallel_workers, além de um novo sistema de pontuação para priorizar tabelas mais urgentes.",
+        "Consultas de leitura agora podem marcar páginas como all-visible no visibility map durante a execução, reduzindo o trabalho futuro do vacuum.",
+        "Novas views de monitoramento: pg_stat_lock (estatísticas por tipo de lock), pg_stat_recovery (status de recuperação) e pg_stat_autovacuum_scores.",
+        "O subsistema de I/O assíncrono introduzido na versão 18 agora escala workers dinamicamente entre io_min_workers e io_max_workers e pode ser inspecionado com EXPLAIN (ANALYZE, IO)."
+      ]
+    },
+    {
+      "heading": "Replicação lógica sem reinício e read-your-writes",
+      "paragraphs": [
+        "Habilitar replicação lógica deixa de exigir reinicialização do servidor na maioria dos cenários: ao criar o primeiro slot lógico, o PostgreSQL 19 eleva automaticamente o effective_wal_level para logical. A versão também adiciona replicação lógica de sequences (FOR ALL SEQUENCES), cláusula EXCEPT em CREATE PUBLICATION e retenção configurável para detectar conflitos entre updates e deletes concorrentes.",
+        "Já para aplicações que distribuem leituras em réplicas físicas (standbys), o novo comando WAIT FOR LSN permite que a sessão aguarde até que o standby aplique o write-ahead log (WAL) correspondente a uma escrita recém-confirmada no primário, entregando consistência read-your-writes diretamente no banco."
+      ]
+    },
+    {
+      "heading": "Produtividade SQL, performance e endurecimento de segurança",
+      "paragraphs": [
+        "Para desenvolvedores, destacam-se o INSERT ... ON CONFLICT DO SELECT (simplificando o padrão 'get or create' com RETURNING), exportação JSON no comando COPY, métodos de string no SQL/JSON path e suporte a IGNORE NULLS em funções de janela como lead(), lag() e first_value(). Nos testes do projeto, otimizações em verificações de chave estrangeira aceleraram bulk inserts em quase 2x.",
+        "Em segurança e padrões, o servidor passa a suportar SNI em conexões TLS via pg_hosts.conf, passa a emitir aviso ao autenticar com MD5 (reforçando a migração para SCRAM) e remove o suporte à autenticação RADIUS. Além disso, a compilação JIT passa a vir desabilitada por padrão e a compressão padrão de TOAST adota lz4 quando disponível na build."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "PostgreSQL 19 Released!",
+      "publisher": "PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/about/news/postgresql-19-released-3449/",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "title": "Documentation: 19: E.1. Release 19",
+      "publisher": "PostgreSQL Official Documentation",
+      "url": "https://www.postgresql.org/docs/current/release-19.html",
+      "verifiedAt": "2026-12-24"
+    }
+  ]
+}

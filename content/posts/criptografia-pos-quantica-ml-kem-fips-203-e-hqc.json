@@ -1,0 +1,69 @@
+{
+  "slug": "criptografia-pos-quantica-ml-kem-fips-203-e-hqc",
+  "topicSlug": "dicas-de-informatica",
+  "title": "Criptografia pós-quântica na prática: o que são ML-KEM (FIPS 203), HQC e o risco HNDL",
+  "subtitle": "Você não precisa esperar computadores quânticos em escala comercial para se preocupar com o tráfego criptografado de hoje — e a transição da internet já está em andamento.",
+  "summary": "Entenda o risco 'colha agora, descriptografe depois', como funcionam os padrões pós-quânticos FIPS 203 (ML-KEM) e HQC do NIST e por que TLS e IPsec já adotam trocas de chaves híbridas.",
+  "publishedAt": "2026-12-24",
+  "readingTimeMinutes": 5,
+  "tags": ["Criptografia", "Pós-Quântica", "Segurança", "Redes"],
+  "featured": false,
+  "coverImage": {
+    "src": "/images/criptografia-pos-quantica-ml-kem-fips-203-e-hqc.jpg",
+    "alt": "Diagrama editorial minimalista em âmbar mostrando um escudo geométrico de reticulados cristalinos com um cadeado central protegendo fluxos de dados entre um notebook e servidores",
+    "caption": "Algoritmos baseados em reticulados estruturados (como ML-KEM) protegem o handshake sem exigir hardware quântico."
+  },
+  "keyTakeaways": [
+    "No ataque 'harvest-now-decrypt-later' (HNDL), dados interceptados hoje podem ser guardados para descriptografia futura quando houver computadores quânticos capazes.",
+    "O NIST padronizou o ML-KEM (FIPS 203) para troca de chaves geral e selecionou o HQC como alternativa matemática de reserva baseada em códigos corretores de erros.",
+    "A criptografia pós-quântica roda em software comum: mais de dois terços do tráfego TLS humano na Cloudflare já usa negociação híbrida com ML-KEM."
+  ],
+  "sections": [
+    {
+      "heading": "O risco atual: colha agora, descriptografe depois",
+      "paragraphs": [
+        "Grande parte da segurança da internet ainda depende de algoritmos clássicos de chave pública cuja proteção repousa em problemas matemáticos que computadores convencionais levam tempo impraticável para resolver. Um computador quântico suficientemente potente no futuro, porém, poderia quebrar essa camada.",
+        "É daí que surge a estratégia conhecida como harvest-now-decrypt-later (HNDL): adversários podem gravar hoje comunicações criptografadas de alto valor — como registros médicos, financeiros ou segredos industriais — e aguardar anos até conseguir decifrá-las. Por isso, a migração criptográfica não pode esperar a chegada dessas máquinas."
+      ]
+    },
+    {
+      "heading": "FIPS 203 (ML-KEM) e a diversificação matemática com o HQC",
+      "paragraphs": [
+        "Em agosto de 2024, o NIST publicou seus três primeiros padrões finais de criptografia pós-quântica (PQC): FIPS 203 (ML-KEM, para estabelecimento de chaves e criptografia geral), além de FIPS 204 (ML-DSA) e FIPS 205 (SLH-DSA) voltados a assinaturas digitais.",
+        "Em vez de depender de uma única família matemática, o órgão anunciou em março de 2025 a seleção do HQC como quinto algoritmo de reserva para o ML-KEM, com padrão final previsto para 2027:"
+      ],
+      "bulletPoints": [
+        "ML-KEM (FIPS 203): mecanismo de encapsulamento de chaves baseado em reticulados estruturados (Module Learning with Errors), definido nos níveis ML-KEM-512, ML-KEM-768 e ML-KEM-1024.",
+        "HQC: também é um KEM, mas apoiado em códigos corretores de erros — uma base matemática independente caso uma vulnerabilidade futura seja descoberta no ML-KEM.",
+        "Troca híbrida: protocolos atuais combinam a segurança já testada de algoritmos clássicos (como Diffie-Hellman) com ML-KEM na mesma sessão, protegendo contra ambos os mundos."
+      ]
+    },
+    {
+      "heading": "Como isso já protege sua conexão em 2026",
+      "paragraphs": [
+        "Uma vantagem decisiva da criptografia pós-quântica é rodar diretamente em software nos processadores existentes — diferentemente da distribuição quântica de chaves (QKD), que exige hardware especializado e enlaces físicos dedicados, dificultando interoperabilidade na internet aberta.",
+        "Segundo relatório técnico da Cloudflare de abril de 2026, mais de dois terços do tráfego TLS gerado por usuários humanos que passa pela rede da empresa já utiliza troca híbrida com ML-KEM, e a proteção também chegou em disponibilidade geral a túneis IPsec site-to-site interoperáveis com roteadores Cisco e Fortinet (FortiOS). Para usuários e equipes de TI, a melhor ação prática hoje é manter navegadores, sistemas operacionais, VPNs e gateways atualizados para herdar o suporte híbrido assim que ele é ativado pelos fornecedores."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+      "publisher": "NIST CSRC",
+      "url": "https://csrc.nist.gov/pubs/fips/203/final",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "title": "NIST Selects HQC as Fifth Algorithm for Post-Quantum Encryption",
+      "publisher": "NIST",
+      "url": "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "title": "Post-quantum encryption for Cloudflare IPsec is generally available",
+      "publisher": "Cloudflare Blog",
+      "url": "https://blog.cloudflare.com/post-quantum-ipsec/",
+      "verifiedAt": "2026-12-24"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "slug": "mixture-of-experts-moe-em-modelos-de-linguagem",
+  "topicSlug": "como-funciona-ia",
+  "title": "Mixture of Experts (MoE): como LLMs gigantes ativam só uma fração da rede por token",
+  "subtitle": "Por que arquiteturas esparsas permitem combinar a capacidade de modelos com dezenas ou centenas de bilhões de parâmetros com a velocidade de redes bem menores.",
+  "summary": "Entenda como funciona a arquitetura Mixture of Experts (MoE) em Transformers, o papel do roteador por token, ganhos de eficiência e os desafios de carregamento, execução e treinamento distribuído.",
+  "publishedAt": "2026-12-24",
+  "readingTimeMinutes": 5,
+  "tags": ["MoE", "Transformers", "Inferência", "Arquitetura de IA"],
+  "featured": false,
+  "coverImage": {
+    "src": "/images/mixture-of-experts-moe-em-modelos-de-linguagem.jpg",
+    "alt": "Diagrama editorial minimalista em azul celeste mostrando um roteador octogonal ativando apenas dois entre seis módulos especialistas para processar tokens em uma rede Mixture of Experts",
+    "caption": "Em modelos MoE, o roteador aciona apenas um subconjunto dos especialistas a cada token processado."
+  },
+  "keyTakeaways": [
+    "No MoE, camadas feed-forward densas dão lugar a vários especialistas (sub-redes aprendíveis), e um roteador escolhe apenas alguns por token.",
+    "A capacidade total do modelo acompanha os parâmetros totais, enquanto a velocidade de geração depende principalmente dos parâmetros ativos.",
+    "Escalar MoEs exige resolver gargalos de sistemas, como empacotar pesos para grouped GEMMs, paralelismo de especialistas (EP) e roteamento distribuído."
+  ],
+  "sections": [
+    {
+      "heading": "De modelos densos para redes esparsas",
+      "paragraphs": [
+        "Nos Transformers densos tradicionais, cada token que atravessa a rede ativa todos os parâmetros do modelo. Essa receita funcionou bem até certo ponto, mas impõe um limite prático: quanto maior o modelo, maiores se tornam o custo de treinamento, a latência na inferência e a memória exigida para atendê-lo.",
+        "A arquitetura Mixture of Experts (MoE) mantém a espinha dorsal do Transformer, mas substitui camadas feed-forward densas por um conjunto de especialistas — pequenas sub-redes aprendíveis. Diferentemente do mito comum, um especialista não é necessariamente um módulo temático fixo (como 'matemática' ou 'programação'); ele aprende padrões latentes a partir das representações internas do modelo."
+      ]
+    },
+    {
+      "heading": "Capacidade total versus parâmetros ativos",
+      "paragraphs": [
+        "A grande vantagem do MoE vem do roteamento condicional: a cada token, uma rede roteadora seleciona apenas uma fração dos especialistas disponíveis. Isso desacopla o tamanho do conhecimento armazenado do custo computacional gasto para gerar cada palavra."
+      ],
+      "bulletPoints": [
+        "Exemplo prático documentado pela Hugging Face: o modelo aberto gpt-oss-20b soma 21B de parâmetros totais distribuídos em 32 especialistas, mas ativa apenas 4 por token (cerca de 3,6B de parâmetros ativos contando os componentes compartilhados).",
+        "Em um Mac M3 Ultra com cerca de 800 GB/s de banda de memória rodando em bfloat16, esse perfil alcança aproximadamente 115 tokens por segundo — próximo da velocidade de um modelo denso de 3,6B, preservando a capacidade de um modelo de 21B.",
+        "Após marcos abertos como Mixtral-8x7B, DeepSeek-V2 e DeepSeek-R1, lançamentos recentes como Qwen 3.5, MiniMax M2, GLM-5 e Kimi K2.5 consolidaram o MoE como padrão para modelos de fronteira."
+      ]
+    },
+    {
+      "heading": "Os bastidores de engenharia: carregamento, kernels e paralelismo",
+      "paragraphs": [
+        "Executar e treinar modelos esparsos de forma eficiente exige adaptar bibliotecas originalmente pensadas para redes densas. Em checkpoints como o DeepSeek-V3, cada camada armazena 256 especialistas como tensores separados, mas GPUs atingem alta ocupação quando esses pesos são empacotados em um único tensor contíguo e processados por operações de grouped GEMM (como torch._grouped_mm).",
+        "Em produção e treinamento distribuído, o paralelismo de especialistas (Expert Parallelism) distribui subconjuntos distintos de especialistas entre várias GPUs, combinado a FSDP, pipeline e context parallelism. Soluções abertas como o NeMo Automodel da NVIDIA integram despachantes como o DeepEP e kernels do Transformer Engine para reduzir o custo de comunicação all-to-all — alcançando de 190 a 280 TFLOPs/s por GPU em BF16 em clusters DGX H100 nos benchmarks publicados (incluindo DeepSeek-V3 671B a 250 TFLOPs/s por GPU em 256 GPUs)."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Mixture of Experts (MoEs) in Transformers",
+      "publisher": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/moe-transformers",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "title": "Democratizing Large-Scale Mixture-of-Experts Training with NVIDIA PyTorch Parallelism",
+      "publisher": "NVIDIA Technical Blog",
+      "url": "https://developer.nvidia.com/blog/accelerating-large-scale-mixture-of-experts-training-in-pytorch/",
+      "verifiedAt": "2026-12-24"
+    }
+  ]
+}

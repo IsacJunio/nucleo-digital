@@ -1,0 +1,63 @@
+{
+  "slug": "http3-e-quic-como-funciona-a-web-sobre-udp",
+  "topicSlug": "dicas-de-informatica",
+  "title": "HTTP/3 e QUIC: por que a web moderna abandonou o TCP para reduzir travamentos",
+  "subtitle": "Entenda como o protocolo definido na RFC 9114 usa fluxos independentes sobre UDP, criptografia TLS 1.3 nativa e migração de rede para manter sites rápidos em conexões instáveis.",
+  "summary": "Guia claro sobre HTTP/3 e QUIC: como eles eliminam o head-of-line blocking do HTTP/2 sobre TCP, reduzem a latência no handshake inicial e mantêm conexões vivas ao trocar de Wi-Fi para 4G ou 5G.",
+  "publishedAt": "2026-12-24",
+  "readingTimeMinutes": 4,
+  "tags": ["HTTP/3", "QUIC", "Redes", "Performance Web"],
+  "featured": false,
+  "keyTakeaways": [
+    "No HTTP/2 sobre TCP, a perda de um único pacote pode congelar todos os arquivos baixados simultaneamente (head-of-line blocking).",
+    "O HTTP/3 roda sobre o QUIC (UDP), dando a cada requisição um stream independente com recuperação de perda isolada e TLS 1.3 embutido.",
+    "Identificadores de conexão do QUIC permitem migrar do Wi-Fi para redes móveis sem derrubar a sessão, com fallback automático para TCP se o UDP estiver bloqueado."
+  ],
+  "sections": [
+    {
+      "heading": "O gargalo escondido do HTTP/2 sobre TCP",
+      "paragraphs": [
+        "O HTTP/2 representou um grande salto em relação ao HTTP/1.1 ao adotar enquadramento binário, compressão de cabeçalhos e multiplexação de vários pedidos em uma única conexão TCP. Isso reduziu o overhead de abrir diversas conexões paralelas para cada página.",
+        "Ainda assim, havia um limite na camada abaixo: o TCP não enxerga os streams independentes do HTTP/2 e exige entrega estritamente em ordem. Quando um único pacote se perde em um sinal móvel fraco ou congestionado, todos os recursos daquela conexão ficam retidos aguardando a retransmissão — o famoso head-of-line blocking."
+      ]
+    },
+    {
+      "heading": "Como QUIC e HTTP/3 mudam o transporte",
+      "paragraphs": [
+        "Padronizado pela IETF na RFC 9114, o HTTP/3 mantém exatamente a mesma semântica do HTTP (métodos, códigos de status e cabeçalhos), mas troca o TCP pelo protocolo de transporte QUIC (RFC 9000), construído sobre UDP:"
+      ],
+      "bulletPoints": [
+        "Streams independentes: cada par requisição-resposta ocupa seu próprio stream QUIC. Se um pacote se perde, apenas aquele stream aguarda retransmissão enquanto o restante da página continua carregando.",
+        "Handshake unificado com TLS 1.3: o QUIC embute criptografia e autenticação diretamente na camada de transporte, negociando HTTP/3 via token ALPN 'h3' em menos idas e vindas (RTTs).",
+        "Compressão QPACK: substitui o HPACK do HTTP/2 para comprimir cabeçalhos sem exigir que todas as mensagens cheguem em ordem estrita."
+      ]
+    },
+    {
+      "heading": "Migração de rede e fallback seguro no dia a dia",
+      "paragraphs": [
+        "Um benefício muito perceptível em celulares é a migração de caminho de rede prevista no QUIC: quando você sai de casa e o smartphone troca do Wi-Fi para o 4G ou 5G, a mudança de endereço IP não precisa encerrar a sessão ativa do zero como ocorria tradicionalmente no TCP.",
+        "Para descobrir se um site oferece suporte ao novo protocolo, os servidores anunciam a alternativa pelo cabeçalho Alt-Svc. Caso um firewall corporativo ou rede pública bloqueie o tráfego UDP, os navegadores modernos (como Chrome, Edge e Firefox) recorrem automaticamente ao HTTP/2 ou HTTP/1.1 sobre TCP — garantindo compatibilidade transparente."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "RFC 9114: HTTP/3",
+      "publisher": "IETF Datatracker",
+      "url": "https://datatracker.ietf.org/doc/rfc9114/",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "title": "RFC 9000: QUIC: A UDP-Based Multiplexed and Secure Transport",
+      "publisher": "IETF Datatracker",
+      "url": "https://datatracker.ietf.org/doc/html/rfc9000",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "title": "Evolution of HTTP",
+      "publisher": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Evolution_of_HTTP",
+      "verifiedAt": "2026-12-24"
+    }
+  ]
+}

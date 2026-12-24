@@ -1,0 +1,57 @@
+{
+  "slug": "mongodb-9-0-desempenho-limites-de-memoria-e-criptografia",
+  "topicSlug": "como-funciona-banco-de-dados",
+  "title": "MongoDB 9.0: limites de memória por operação, WASM e buscas em dados criptografados",
+  "subtitle": "A nova versão major do banco de documentos reforça previsibilidade sob carga, isola JavaScript no servidor em WebAssembly e amplia o Queryable Encryption.",
+  "summary": "Explore as mudanças arquiteturais do MongoDB 9.0 lançado em setembro de 2026, incluindo proteção de memória e transações, Intelligent Workload Management, motor WASM e buscas por substring criptografadas.",
+  "publishedAt": "2026-12-24",
+  "readingTimeMinutes": 5,
+  "tags": ["MongoDB", "NoSQL", "Segurança", "Observabilidade"],
+  "featured": false,
+  "keyTakeaways": [
+    "MongoDB 9.0 impõe limites padrão de memória por consulta e de transações multi-documento abertas para evitar indisponibilidade causada por operações fora de controle.",
+    "Queryable Encryption ganha disponibilidade geral (GA) para buscas por prefixo, sufixo e substring mantendo os dados criptografados no lado do cliente.",
+    "As funções JavaScript no servidor retornam executadas em um motor WebAssembly (WASM) com sandboxing reforçado."
+  ],
+  "sections": [
+    {
+      "heading": "Mais previsibilidade sob picos de carga",
+      "paragraphs": [
+        "Lançado em setembro de 2026, o MongoDB 9.0 traz uma evolução focada em operações críticas e aplicações intensivas em dados, reportando ganhos de até 35% no desempenho base de consultas segundo a empresa.",
+        "Um dos maiores avanços práticos está na proteção contra consumo ilimitado de recursos. Em versões anteriores, uma única consulta mal formada podia alocar memória sem teto até derrubar o processo. Agora, o servidor aplica limites configuráveis por operação — por padrão, 1 GB ou 20% da memória disponível ao processo (o que for maior) via internalQueryMaxMemoryUsageBytesPerOperation — e um limite de 100 MB para avaliação de uma expressão única."
+      ]
+    },
+    {
+      "heading": "Controle de transações, IWM e upgrades resumíveis",
+      "paragraphs": [
+        "Para proteger clusters sob alta concorrência, a série 9.0 combina travas no próprio servidor com proteção adaptativa no ambiente gerenciado:"
+      ],
+      "bulletPoints": [
+        "Limite de transações multi-documento simultâneas: maxConcurrentMultiDocumentTransactions passa a limitar clientes externos (padrão 10.000), rejeitando excessos com TooManyOpenTransactions em vez de degradar todo o nó.",
+        "Intelligent Workload Management (IWM): em clusters dedicados do Atlas, enfileira, desacelera e prioriza operações durante picos inesperados antes que o auto-scaling conclua o provisionamento.",
+        "Upgrades resilientes: o comando setFeatureCompatibilityVersion agora persiste seu progresso por fase, permitindo retomar do ponto onde parou em caso de interrupção."
+      ]
+    },
+    {
+      "heading": "Buscas em dados criptografados e JavaScript isolado em WASM",
+      "paragraphs": [
+        "Na frente de segurança, o Queryable Encryption — que permite ao cliente criptografar campos sensíveis antes de enviá-los ao banco — alcança disponibilidade geral (GA) para consultas por prefixo, sufixo e substring diretamente sobre dados protegidos.",
+        "Outra mudança arquitetural chamativa envolve código JavaScript no servidor: funções como $accumulator, $function e $where (depreciadas no MongoDB 8.0) deixam de ser depreciadas e passam a rodar sobre um motor JavaScript baseado em WebAssembly (WASM), trazendo isolamento e sandboxing mais fortes do que a execução legada. A versão também amplia a integração nativa com OpenTelemetry e adiciona dezenas de métricas de change streams, memória e sharding ao serverStatus."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "MongoDB 9.0 is Now Available",
+      "publisher": "MongoDB",
+      "url": "https://www.mongodb.com/products/updates/mongodb-9-0-is-now-available/",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "title": "Release Notes for MongoDB 9.0",
+      "publisher": "MongoDB Official Documentation",
+      "url": "https://www.mongodb.com/docs/manual/release-notes/9.0/",
+      "verifiedAt": "2026-12-24"
+    }
+  ]
+}

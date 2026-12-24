@@ -1,0 +1,64 @@
+{
+  "slug": "modelos-de-raciocinio-e-test-time-compute-em-ia",
+  "topicSlug": "como-funciona-ia",
+  "title": "Modelos de raciocínio e test-time compute: por que pensar mais tempo na inferência importa",
+  "subtitle": "Como o aprendizado por reforço e a alocação de computação em tempo de execução transformaram LLMs de geradores imediatos em sistemas capazes de verificar e corrigir passos.",
+  "summary": "Entenda como funcionam os modelos de raciocínio e os três regimes de test-time compute — deliberação sequencial, amostragem múltipla e busca em árvore — além de seus limites práticos.",
+  "publishedAt": "2026-12-24",
+  "readingTimeMinutes": 5,
+  "tags": ["Raciocínio", "Test-Time Compute", "Reinforcement Learning", "LLMs"],
+  "featured": false,
+  "keyTakeaways": [
+    "Em vez de depender só de modelos maiores no treinamento, o test-time compute aloca processamento extra durante a resposta para melhorar precisão.",
+    "Pesquisas como o DeepSeek-R1 mostraram que aprendizado por reforço puro induz autorreflexão e verificação sem exigir trilhas humanas anotadas.",
+    "Gerar dezenas de tentativas frequentemente inclui a resposta correta, mas selecionar a melhor sem gabarito ainda é o principal gargalo técnico."
+  ],
+  "sections": [
+    {
+      "heading": "Além da resposta imediata (one-shot)",
+      "paragraphs": [
+        "Por anos, a forma mais direta de melhorar modelos de linguagem foi aumentar o número de parâmetros e o volume de dados no pré-treinamento. Na hora da pergunta, porém, o modelo ainda respondia em uma única passada direta, com orçamento computacional fixo por token.",
+        "Modelos de raciocínio mudam essa equação ao investir em test-time compute (computação em tempo de teste/inferência): em problemas difíceis de matemática, lógica ou programação, o sistema gasta ciclos adicionais explorando passos intermediários, revisando hipóteses e testando consistência antes de entregar a conclusão."
+      ]
+    },
+    {
+      "heading": "Aprendizado por reforço e padrões emergentes",
+      "paragraphs": [
+        "No artigo do DeepSeek-R1 (publicado no arXiv e na revista Nature em 2025, com versão revisada em janeiro de 2026), os autores demonstraram que é possível incentivar capacidades avançadas de raciocínio por meio de aprendizado por reforço (RL) puro em tarefas verificáveis, sem depender de extensas demonstrações humanas anotadas passo a passo.",
+        "Durante esse treinamento, emergem comportamentos como autorreflexão, verificação do próprio raciocínio e mudança dinâmica de estratégia quando um caminho parece errado. Além disso, esses padrões podem ser destilados sistematicamente para elevar o desempenho de modelos bem menores."
+      ]
+    },
+    {
+      "heading": "Os três regimes de test-time scaling e o desafio da verificação",
+      "paragraphs": [
+        "O termo 'test-time scaling' não descreve um único algoritmo. Uma análise abrangente publicada em agosto de 2026 (Hariri et al.) organiza o campo em três famílias distintas sobre a árvore implícita de raciocínio, cada uma com custos e falhas próprias:"
+      ],
+      "bulletPoints": [
+        "Escala sequencial em trajetória única: o modelo estende uma única linha de deliberação passo a passo dentro de um orçamento de tokens.",
+        "Escala no nível de folha (leaf-level): gera várias soluções completas em paralelo e agrega o resultado final por votação ou verificador.",
+        "Escala no nível de prefixo (prefix-level): avalia e expande estados intermediários parciais, funcionando como busca guiada ao longo do problema."
+      ]
+    },
+    {
+      "heading": "Custo, latência e por que escolher é mais difícil do que encontrar",
+      "paragraphs": [
+        "Pensar mais tempo traz um compromisso inevitável entre qualidade, latência e custo de API ou GPU: nem toda pergunta simples justifica milhares de tokens internos de reflexão.",
+        "Outro achado relevante do levantamento de 2026 — que disponibilizou mais de 1,4 milhão de tentativas amostradas em matemática de competição e questões de nível de pós-graduação — é a distância entre geração e seleção: com múltiplas tentativas, o modelo costuma acertar em pelo menos uma delas muito mais vezes do que qualquer método prático consegue identificar corretamente sem conhecer o gabarito. Verificadores confiáveis continuam sendo a principal fronteira aberta."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+      "publisher": "arXiv / Nature",
+      "url": "https://arxiv.org/abs/2501.12948",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "title": "Test-Time Scaling in Reasoning LLMs: Inference Regimes, Evaluation, and Reproducibility",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2608.04001",
+      "verifiedAt": "2026-12-24"
+    }
+  ]
+}
