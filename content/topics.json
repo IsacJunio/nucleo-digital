@@ -57,8 +57,21 @@
   },
   {
     "slug": "ideias-sistemas",
-    "title": "Ideias de sistema com varios tipos de linguagens",
-    "shortTitle": "Informática",
-    "description": "Ideias para fazer de sistemas",
+    "title": "Ideias de sistemas com vários tipos de linguagens",
+    "shortTitle": "Sistemas",
+    "description": "Ideias práticas de sistemas e projetos de software para construir com diferentes linguagens de programação.",
+    "accentColor": "#7c3aed",
+    "active": true,
+    "generateImages": "auto",
+    "maxPostsPerRun": 2,
+    "allowedDomains": [],
+    "keywords": [
+      "ideias de sistemas",
+      "arquitetura de software",
+      "linguagens de programação",
+      "projetos práticos",
+      "backend",
+      "frontend"
+    ]
   }
 ]
