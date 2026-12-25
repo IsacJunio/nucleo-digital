@@ -1,0 +1,76 @@
+{
+  "slug": "protocolo-a2a-agent2agent-como-agentes-de-ia-colaboram",
+  "topicSlug": "como-funciona-ia",
+  "title": "Protocolo A2A (Agent2Agent): como agentes de IA se comunicam entre si",
+  "subtitle": "Criado pelo Google, doado à Linux Foundation e já na versão 1.0, o A2A padroniza descoberta, delegação de tarefas e segurança entre agentes de fornecedores diferentes.",
+  "summary": "Entenda como funciona o protocolo aberto Agent2Agent (A2A): Agent Cards assinados, ciclo de vida de tarefas assíncronas, bindings JSON-RPC/gRPC/REST e como ele complementa o MCP.",
+  "publishedAt": "2026-12-25",
+  "readingTimeMinutes": 5,
+  "tags": ["Agentes de IA", "A2A", "Protocolos", "Interoperabilidade"],
+  "featured": false,
+  "coverImage": {
+    "src": "/images/protocolo-a2a-agent2agent-como-agentes-de-ia-colaboram.jpg",
+    "alt": "Diagrama editorial minimalista em azul celeste mostrando quatro módulos octagonais de agentes autônomos conectados a um anel central de troca bidirecional de mensagens",
+    "caption": "O A2A cria uma camada comum para descoberta e colaboração entre agentes independentes sem expor memória interna ou ferramentas."
+  },
+  "keyTakeaways": [
+    "Enquanto o MCP conecta um agente às suas próprias ferramentas e dados, o A2A permite que agentes distintos conversem e deleguem tarefas entre plataformas.",
+    "Agentes publicam um Agent Card em JSON (com suporte a assinatura criptográfica na v1.0) descrevendo identidade, habilidades, endpoints e autenticação.",
+    "Mantido pela Linux Foundation, o padrão já reúne mais de 150 organizações apoiadoras e SDKs estáveis em Python, JavaScript, Java, Go e .NET."
+  ],
+  "sections": [
+    {
+      "heading": "Por que um protocolo específico entre agentes",
+      "paragraphs": [
+        "À medida que empresas constroem agentes especializados em frameworks distintos — como LangGraph ou CrewAI — e provedores de nuvem diferentes, a coordenação vira o principal gargalo. Sem um padrão comum, integrar um agente financeiro com um agente de atendimento exige conectores proprietários frágeis e difíceis de auditar.",
+        "O protocolo Agent2Agent (A2A) nasceu para resolver esse problema com execução opaca: um agente pode descobrir capacidades e delegar trabalho a outro sem precisar acessar o estado interno, a memória, o raciocínio ou as ferramentas privadas do parceiro."
+      ]
+    },
+    {
+      "heading": "A anatomia da especificação A2A 1.0",
+      "paragraphs": [
+        "A especificação oficial v1.0 organiza o protocolo em três camadas: um modelo canônico de dados definido em Protocol Buffers (spec/a2a.proto), um conjunto de operações abstratas e bindings concretos para transporte na web. Entre os elementos centrais estão:"
+      ],
+      "bulletPoints": [
+        "Agent Card: documento de metadados em JSON publicado pelo servidor A2A com identidade, habilidades, interface suportada e esquemas de segurança (API key, HTTP auth, OAuth 2.0, OpenID Connect ou mTLS). Na v1.0, suporta assinatura criptográfica (Signed Agent Cards).",
+        "Task e Artifact: a tarefa (Task) é a unidade de trabalho com estado e ciclo de vida definido (como em andamento, concluída, cancelada ou aguardando entrada), enquanto Artifacts reúnem os resultados produzidos em partes de texto, arquivos ou dados estruturados.",
+        "Três modos de interação: resposta síncrona/bloqueante, streaming em tempo real (com eventos de status e artefatos) e notificações push via webhook para processos longos ou com aprovação humana (human-in-the-loop).",
+        "Bindings intercambiáveis: as mesmas operações (SendMessage, GetTask, ListTasks, CancelTask, SubscribeToTask) podem rodar sobre JSON-RPC 2.0, gRPC ou HTTP+JSON/REST."
+      ]
+    },
+    {
+      "heading": "A2A e MCP: papéis complementares",
+      "paragraphs": [
+        "É comum confundir o A2A com o Model Context Protocol (MCP), mas os dois projetos — ambos hospedados sob a governança neutra da Linux Foundation — resolvem camadas distintas de uma arquitetura agêntica.",
+        "O MCP padroniza como um agente se conecta a APIs, bancos de dados e ferramentas internas; já o A2A define como múltiplos agentes se descobrem, negociam modalidades e coordenam tarefas entre fronteiras organizacionais e de fornecedores."
+      ]
+    },
+    {
+      "heading": "Adoção no ecossistema de nuvem",
+      "paragraphs": [
+        "Apresentado pelo Google em abril de 2025 e doado à Linux Foundation em junho do mesmo ano — com membros fundadores como AWS, Cisco, Microsoft, Salesforce, SAP e ServiceNow —, o A2A superou 150 organizações apoiadoras ao completar um ano em abril de 2026.",
+        "Na prática, o protocolo já chegou integrado a plataformas corporativas como Azure AI Foundry, Copilot Studio e Amazon Bedrock AgentCore Runtime, além de contar com extensões como o Agent Payments Protocol (AP2) para transações verificáveis entre agentes."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Agent2Agent (A2A) Protocol Specification",
+      "publisher": "A2A Protocol (Linux Foundation)",
+      "url": "https://a2a-protocol.org/latest/specification/",
+      "verifiedAt": "2026-12-25"
+    },
+    {
+      "title": "A2A Protocol Surpasses 150 Organizations and Sees Enterprise Production Use",
+      "publisher": "The Linux Foundation",
+      "url": "https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year",
+      "verifiedAt": "2026-12-25"
+    },
+    {
+      "title": "Google Cloud donates A2A to Linux Foundation",
+      "publisher": "Google Developers Blog",
+      "url": "https://developers.googleblog.com/en/google-cloud-donates-a2a-to-linux-foundation/",
+      "verifiedAt": "2026-12-25"
+    }
+  ]
+}

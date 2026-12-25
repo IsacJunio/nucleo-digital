@@ -1,0 +1,69 @@
+{
+  "slug": "expiracao-certificados-secure-boot-2011-windows-e-linux",
+  "topicSlug": "dicas-de-informatica",
+  "title": "Expiração dos certificados do Secure Boot de 2011: o que muda no Windows e no Linux",
+  "subtitle": "Os certificados originais emitidos em 2011 venceram entre junho e outubro de 2026 — veja o impacto real na inicialização, no BitLocker e no dual-boot.",
+  "summary": "Entenda quais certificados do UEFI Secure Boot expiraram em 2026, por que máquinas desatualizadas deixam de receber defesas de pré-boot e o passo a passo seguro envolvendo BIOS/UEFI e chaves de recuperação.",
+  "publishedAt": "2026-12-25",
+  "readingTimeMinutes": 5,
+  "tags": ["Secure Boot", "Windows", "Linux", "Segurança"],
+  "featured": false,
+  "keyTakeaways": [
+    "Os três certificados Microsoft de 2011 usados no Secure Boot expiraram em 2026: KEK CA 2011 (24 de junho), UEFI CA 2011 (27 de junho) e Windows Production PCA 2011 (19 de outubro).",
+    "PCs que ainda não migraram para a família 2023 continuam ligando normalmente, mas ficam sem novas proteções contra bootkits e atualizações futuras de bootloaders.",
+    "Antes de aplicar atualizações de firmware UEFI ou certificados em sistemas com criptografia de disco, tenha sempre em mãos a chave de recuperação do BitLocker ou a frase-senha do LUKS."
+  ],
+  "sections": [
+    {
+      "heading": "O que expirou em 2026 e o que substituiu",
+      "paragraphs": [
+        "Desde o lançamento do Windows 8, praticamente todos os computadores compatíveis com UEFI carregam na placa-mãe um conjunto de certificados criados pela Microsoft em 2011 para validar carregadores de inicialização (bootloaders) e drivers de firmware antes que o sistema operacional comece a rodar.",
+        "Esses certificados originais venceram em 2026 e precisam ser trocados pela geração 2023 (com validade até 2035–2038). Uma mudança importante no novo pacote é a separação da confiança de terceiros em dois certificados distintos — um para bootloaders (como o Shim do Linux) e outro apenas para Option ROMs de hardware:"
+      ],
+      "bulletPoints": [
+        "Microsoft Corporation KEK CA 2011 (venceu em 24/06/2026) → substituído por Microsoft Corporation KEK 2K CA 2023 (assina atualizações das variáveis DB e DBX).",
+        "Microsoft UEFI CA 2011 (venceu em 27/06/2026) → substituído por Microsoft UEFI CA 2023 (bootloaders de terceiros/Linux) e Microsoft Option ROM UEFI CA 2023 (drivers/Option ROMs).",
+        "Microsoft Windows Production PCA 2011 (venceu em 19/10/2026) → substituído por Windows UEFI CA 2023 (assina o bootloader do Windows)."
+      ]
+    },
+    {
+      "heading": "Meu computador vai parar de ligar?",
+      "paragraphs": [
+        "Na maioria dos casos, não imediatamente. Segundo a documentação oficial da Microsoft, computadores com certificados de 2011 continuam inicializando e recebendo atualizações comuns do sistema operacional. O problema está nas defesas de inicialização antecipada (early boot): sem a cadeia 2023, o equipamento deixa de receber atualizações críticas para o Windows Boot Manager, listas de revogação (DBX) e correções contra vulnerabilidades de pré-boot.",
+        "Com o tempo, porém, quando atualizações futuras de kernel, Windows ou distribuições Linux passarem a entregar bootloaders assinados exclusivamente com os certificados de 2023 (sem assinatura dupla com 2011), um firmware desatualizado rejeitará a inicialização com Secure Boot ativado."
+      ]
+    },
+    {
+      "heading": "Como verificar e atualizar com segurança",
+      "paragraphs": [
+        "A maioria dos PCs domésticos com Windows gerenciado automaticamente recebe os certificados de 2023 via Windows Update. Ainda assim, vale conferir sinais de pendência e seguir boas práticas antes de mexer no firmware:"
+      ],
+      "bulletPoints": [
+        "Sinais de pendência no Windows: eventos de ID 1801 ou 1795 no log do Sistema, ou a chave de registro UEFICA2023Status sem o valor 'Updated'.",
+        "Atualize o BIOS/UEFI do fabricante (OEM) primeiro: modelos mais antigos costumam exigir atualização de firmware para aceitar corretamente a troca de variáveis KEK e DB.",
+        "Salve sua chave de recuperação de disco: alterar variáveis UEFI muda a medição do registrador PCR7 do TPM. Em máquinas com BitLocker (Windows) ou LUKS vinculado ao TPM (Linux), isso pode acionar a tela de recuperação no próximo boot.",
+        "Atenção à ordem em servidores e dual-boot: instale sempre os certificados 2023 em DB e KEK antes de aplicar novos pacotes de bootloader ou Shim assinados apenas pela nova autoridade."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Windows Secure Boot certificate expiration and CA updates (KB5062710)",
+      "publisher": "Microsoft Support",
+      "url": "https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/06/windows-secure-boot-certificate-expiration-and-ca-updates",
+      "verifiedAt": "2026-12-25"
+    },
+    {
+      "title": "Update Secure Boot Certificates for Windows Devices",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/windows-security/update-secure-boot-certificates",
+      "verifiedAt": "2026-12-25"
+    },
+    {
+      "title": "Microsoft Secure Boot certificates expiration guide",
+      "publisher": "Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/compute/docs/security/ms-secure-boot-certificates-expiration",
+      "verifiedAt": "2026-12-25"
+    }
+  ]
+}

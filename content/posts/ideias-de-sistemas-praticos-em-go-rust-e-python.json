@@ -1,0 +1,86 @@
+{
+  "slug": "ideias-de-sistemas-praticos-em-go-rust-e-python",
+  "topicSlug": "ideias-sistemas",
+  "title": "Ideias de sistemas práticos para construir em Go, Rust e Python",
+  "subtitle": "Três projetos reais — de um gateway concorrente a uma CLI ultrarrápida e uma API de automação — mostrando como escolher a linguagem certa para cada arquitetura.",
+  "summary": "Explore ideias práticas de sistemas para tirar do papel usando Go (API gateway com rate limiting), Rust (ferramenta CLI e analisador de logs) e Python com FastAPI (pipeline assíncrono de automação e dados).",
+  "publishedAt": "2026-12-25",
+  "readingTimeMinutes": 6,
+  "tags": ["Go", "Rust", "Python", "Arquitetura"],
+  "featured": false,
+  "coverImage": {
+    "src": "/images/ideias-de-sistemas-praticos-em-go-rust-e-python.jpg",
+    "alt": "Diagrama editorial minimalista em roxo mostrando três blocos arquiteturais modulares conectados por fluxos de dados bidirecionais representando sistemas em múltiplas linguagens",
+    "caption": "Combinar linguagens conforme o perfil de carga — rede concorrente, CPU/memória previsível ou automação rápida — gera sistemas mais simples de manter."
+  },
+  "keyTakeaways": [
+    "Go se destaca em serviços de rede, APIs REST e proxies concorrentes graças ao binário único, simplicidade sintática e biblioteca padrão HTTP madura.",
+    "Rust brilha em ferramentas de linha de comando (CLI), parsers e servidores críticos onde previsibilidade de memória sem garbage collector faz diferença.",
+    "Python com FastAPI acelera APIs de dados, integrações e automações com validação automática via Pydantic e documentação OpenAPI pronta."
+  ],
+  "sections": [
+    {
+      "heading": "1. Em Go: Proxy reverso e monitor de uptime com rate limiting",
+      "paragraphs": [
+        "Go é uma escolha natural para sistemas de infraestrutura e serviços web que lidam com milhares de conexões simultâneas sem complicar o deploy. Um excelente projeto prático para evoluir seu portfólio é construir um monitor de disponibilidade (health checker) combinado com um pequeno gateway HTTP.",
+        "Seguindo o estilo direto da documentação oficial de serviços REST em Go (com net/http ou Gin), o sistema pode:"
+      ],
+      "bulletPoints": [
+        "Ler uma lista de endpoints em YAML/JSON e executar verificações periódicas em paralelo.",
+        "Expor uma API REST (GET /status, POST /targets) retornando latência média, código HTTP e histórico recente.",
+        "Evoluir para um proxy reverso simples com limite de requisições por IP (token bucket) e alerta automático via webhook quando um serviço ficar fora do ar."
+      ]
+    },
+    {
+      "heading": "2. Em Rust: Analisador de logs e scanner de arquivos em CLI",
+      "paragraphs": [
+        "Sem runtime pesado nem garbage collector, Rust entrega execução previsível e segurança de memória em tempo de compilação. O livro oficial The Rust Programming Language (edição 2024) constrói justamente um projeto de linha de comando de entrada/saída e um servidor web multithread — uma base perfeita para um utilitário de uso real.",
+        "Uma ótima ideia de sistema é um analisador de logs e auditor de diretórios via terminal:"
+      ],
+      "bulletPoints": [
+        "Processar arquivos de log grandes (Nginx, JSON Lines ou syslog) em streaming para calcular erros 4xx/5xx, rotas mais lentas e picos por minuto com uso mínimo de RAM.",
+        "Usar concorrência segura (threads e canais ou async/await) para varrer dezenas de arquivos ao mesmo tempo sem condições de corrida.",
+        "Gerar saída em tabela colorida no terminal ou em JSON estruturado, além de testes automatizados cobrindo parsers e casos de erro com Result."
+      ]
+    },
+    {
+      "heading": "3. Em Python (FastAPI): API de triagem de documentos e automação",
+      "paragraphs": [
+        "Quando a prioridade é velocidade de desenvolvimento, manipulação de dados ou integração com modelos de IA, Python continua imbatível. O FastAPI alia tipagem moderna do Python, validação automática de entrada e saída via Pydantic e geração nativa de Swagger UI e ReDoc seguindo o padrão OpenAPI.",
+        "Você pode construir um sistema de automação e triagem de documentos ou tarefas:"
+      ],
+      "bulletPoints": [
+        "Receber arquivos, webhooks ou formulários em endpoints async def com validação estrita de schema.",
+        "Executar rotinas em segundo plano (extração de texto, classificação por regras ou APIs externas, normalização para banco de dados).",
+        "Expor relatórios filtráveis e WebSockets ou Server-Sent Events (SSE) para mostrar o progresso do processamento em tempo real."
+      ]
+    },
+    {
+      "heading": "Como conectar as três em um único sistema",
+      "paragraphs": [
+        "Se quiser dar um passo além e estudar arquitetura políglota na prática, una os três projetos em uma pequena plataforma: o serviço em Go atua como porta de entrada recebendo tráfego e aplicando rate limit; a CLI/worker em Rust processa lotes pesados de arquivos ou logs; e a API em Python orquestra regras de negócio, relatórios e integrações de IA.",
+        "O segredo é manter contratos explícitos entre módulos (HTTP/JSON com OpenAPI ou filas simples) e começar sempre com a versão mínima funcional antes de adicionar complexidade operacional."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tutorial: Developing a RESTful API with Go and Gin",
+      "publisher": "The Go Programming Language Docs",
+      "url": "https://go.dev/doc/tutorial/web-service-gin",
+      "verifiedAt": "2026-12-25"
+    },
+    {
+      "title": "The Rust Programming Language (Rust Book)",
+      "publisher": "Rust Official Documentation",
+      "url": "https://doc.rust-lang.org/book/",
+      "verifiedAt": "2026-12-25"
+    },
+    {
+      "title": "FastAPI Official Documentation",
+      "publisher": "FastAPI",
+      "url": "https://fastapi.tiangolo.com/",
+      "verifiedAt": "2026-12-25"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "slug": "indices-vetoriais-hnsw-e-ivfflat-no-postgresql-com-pgvector",
+  "topicSlug": "como-funciona-banco-de-dados",
+  "title": "Índices vetoriais no PostgreSQL: como funcionam HNSW e IVFFlat no pgvector",
+  "subtitle": "Por que índices B-Tree não resolvem busca por similaridade semântica e quais compromissos entre velocidade, memória e recall guiam o uso de embeddings em produção.",
+  "summary": "Entenda a arquitetura interna dos índices HNSW e IVFFlat na extensão pgvector do PostgreSQL, os parâmetros de ajuste (m, ef_construction, ef_search, lists, probes) e o desafio de combinar vetores com cláusulas WHERE.",
+  "publishedAt": "2026-12-25",
+  "readingTimeMinutes": 5,
+  "tags": ["PostgreSQL", "pgvector", "HNSW", "Índices"],
+  "featured": false,
+  "coverImage": {
+    "src": "/images/indices-vetoriais-hnsw-e-ivfflat-no-postgresql-com-pgvector.jpg",
+    "alt": "Diagrama editorial minimalista em verde esmeralda mostrando três camadas empilhadas de um grafo HNSW com saltos rápidos na camada superior até o vizinho mais próximo na camada densa inferior",
+    "caption": "No HNSW, a busca salta rapidamente por camadas superiores esparsas antes de refinar a vizinhança na base densa."
+  },
+  "keyTakeaways": [
+    "Diferente de um B-Tree (que encontra igualdade ou intervalos ordenados exatos), HNSW e IVFFlat retornam vizinhos mais próximos aproximados (ANN) trocando uma fração mínima de recall por velocidade.",
+    "HNSW oferece consultas mais rápidas e pode ser criado com a tabela vazia, mas consome mais RAM e tempo de construção; IVFFlat é mais leve para criar, porém exige dados prévios e ajuste de lists e probes.",
+    "Em consultas híbridas com WHERE, índices vetoriais não funcionam bem com BitmapAnd clássico; o recurso iterative_scan do pgvector (a partir da 0.8), índices parciais ou oversampling resolvem perdas silenciosas de resultados."
+  ],
+  "sections": [
+    {
+      "heading": "Por que buscar embeddings exige novos índices",
+      "paragraphs": [
+        "Quando aplicações armazenam embeddings — vetores numéricos com centenas ou milhares de dimensões gerados por modelos de IA —, comparar a distância entre a consulta e cada linha da tabela (varredura sequencial exata) garante precisão total, mas escala mal conforme a base cresce.",
+        "A extensão pgvector permite manter esses vetores dentro do próprio PostgreSQL, aproveitando transações ACID, JOINs e backup já existentes. Ela oferece operadores de distância como L2 (<->), produto interno negativo (<#>), cosseno (<=>) e L1 (<+>), além de tipos compactos como halfvec (até 4.000 dimensões indexáveis), bit (até 64.000) e sparsevec."
+      ]
+    },
+    {
+      "heading": "HNSW: grafos em camadas para busca veloz",
+      "paragraphs": [
+        "O índice HNSW (Hierarchical Navigable Small World) organiza os vetores em uma hierarquia de grafos que ficam progressivamente mais densos: as camadas superiores têm poucos pontos e funcionam como vias expressas para saltos longos; a camada inferior concentra toda a população para o refinamento fino.",
+        "Entre suas vantagens, o HNSW não exige uma etapa prévia de treinamento e pode ser criado em uma tabela vazia. Em compensação, exige mais memória (idealmente cabendo em maintenance_work_mem durante a criação e em RAM nas consultas) e leva mais tempo para construir. Os três ajustes principais são:"
+      ],
+      "bulletPoints": [
+        "m (padrão 16): número máximo de conexões por nó em cada camada; valores maiores elevam o recall e o custo de memória/construção.",
+        "ef_construction (padrão 64): tamanho da lista dinâmica de candidatos durante a montagem do grafo.",
+        "hnsw.ef_search (padrão 40): tamanho da lista de candidatos avaliada em cada consulta; valores maiores aumentam a precisão ao custo de latência."
+      ]
+    },
+    {
+      "heading": "IVFFlat: listas invertidas e menor uso de memória",
+      "paragraphs": [
+        "O IVFFlat adota uma abordagem mais leve: ele particiona os vetores em um número fixo de listas (clusters) e, durante a busca, inspeciona apenas os clusters mais próximos ao vetor consultado. Ele é construído bem mais rápido e ocupa menos memória que o HNSW, mas costuma entregar uma relação velocidade-recall inferior em consultas intensas.",
+        "Para obter bons resultados com IVFFlat, a documentação recomenda criar o índice somente depois que a tabela já tiver dados representativos, usar lists próximo de linhas/1000 (até 1 milhão de linhas) ou sqrt(linhas) acima disso, e ajustar ivfflat.probes perto de sqrt(lists) na hora de consultar."
+      ]
+    },
+    {
+      "heading": "O desafio do WHERE: busca híbrida e iterative scan",
+      "paragraphs": [
+        "Um erro comum em produção é acreditar que o PostgreSQL combinará um B-Tree (como WHERE category = 'legal') com um índice HNSW via BitmapAnd. Como explica o blog técnico da Crunchy Data em artigo de julho de 2026, o B-Tree devolve um conjunto exato de linhas, enquanto o HNSW devolve um ranking top-k aproximado sem conhecer as colunas do filtro.",
+        "Sem cuidado, o filtro é aplicado só depois que o índice já trouxe poucos candidatos — e um LIMIT 10 pode voltar com apenas 2 ou 0 linhas. A partir do pgvector 0.8, os scans iterativos (hnsw.iterative_scan = relaxed_order ou strict_order, e ivfflat.iterative_scan) permitem continuar percorrendo o índice até reunir linhas suficientes que satisfaçam o WHERE ou atingir hnsw.max_scan_tuples. Para filtros muito estáveis e de baixa cardinalidade, índices HNSW parciais (com WHERE na própria criação do índice) continuam sendo uma alternativa eficiente — sempre confirmada com EXPLAIN (ANALYZE, BUFFERS)."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "The pgvector extension",
+      "publisher": "Neon Docs",
+      "url": "https://neon.com/docs/extensions/pgvector",
+      "verifiedAt": "2026-12-25"
+    },
+    {
+      "title": "Hybrid Search Patterns with Postgres and pgvector",
+      "publisher": "Crunchy Data Blog",
+      "url": "https://www.crunchydata.com/blog/hybrid-vector-search",
+      "verifiedAt": "2026-12-25"
+    },
+    {
+      "title": "HNSW Indexes with Postgres and pgvector",
+      "publisher": "Crunchy Data Blog",
+      "url": "https://www.crunchydata.com/blog/hnsw-indexes-with-postgres-and-pgvector",
+      "verifiedAt": "2026-12-25"
+    }
+  ]
+}

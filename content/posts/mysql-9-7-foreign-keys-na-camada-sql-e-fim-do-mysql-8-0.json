@@ -1,0 +1,70 @@
+{
+  "slug": "mysql-9-7-foreign-keys-na-camada-sql-e-fim-do-mysql-8-0",
+  "topicSlug": "como-funciona-banco-de-dados",
+  "title": "MySQL 9.6 e 9.7: foreign keys na camada SQL, Hypergraph Optimizer e fim do 8.0",
+  "subtitle": "Enquanto a série 8.0 chegou ao fim de vida em abril de 2026, as versões 9.6 e 9.7 trouxeram mudanças estruturais importantes para integridade referencial, auditoria e planos de consulta.",
+  "summary": "Veja o que mudou no MySQL em 2026: o EOL do MySQL 8.0.46, a migração das foreign keys para a camada SQL no 9.6, a chegada do Hypergraph Optimizer e de DML em JSON Duality Views ao Community no 9.7.",
+  "publishedAt": "2026-12-25",
+  "readingTimeMinutes": 5,
+  "tags": ["MySQL", "SQL", "Otimizador", "Segurança"],
+  "featured": false,
+  "keyTakeaways": [
+    "Em abril de 2026 (versão 8.0.46), o MySQL 8.0 atingiu o fim de vida (EoL); a documentação oficial orienta migrar para o MySQL 8.4 LTS ou para a série Innovation 9.x.",
+    "O MySQL 9.6 moveu restrições de foreign key e cascatas do InnoDB para a camada SQL, garantindo melhor visibilidade nos binlogs e habilitando triggers em cascata no 9.7.",
+    "O MySQL 9.7 levou recursos antes restritos ao Enterprise — como o Hypergraph Optimizer, o componente de Telemetria e operações DML em JSON Duality Views — para a edição Community."
+  ],
+  "sections": [
+    {
+      "heading": "O fim de ciclo do MySQL 8.0 em 2026",
+      "paragraphs": [
+        "Após anos como padrão em aplicações web e corporativas, o MySQL 8.0 chegou oficialmente ao fim de vida (End of Life) em abril de 2026, com o lançamento de manutenção 8.0.46. A própria nota oficial de release recomenda que equipes ainda nessa linha planejem a atualização para o MySQL 8.4 LTS (focado em estabilidade de longo prazo) ou para as versões Innovation mais recentes.",
+        "Como o downgrade entre versões principais ou dentro da série 8.0 não é suportado, o roteiro seguro continua exigindo backup completo prévio e testes de compatibilidade em ambiente de homologação antes da virada em produção."
+      ]
+    },
+    {
+      "heading": "Foreign keys na camada SQL e gatilhos em cascata",
+      "paragraphs": [
+        "Uma das mudanças arquiteturais mais relevantes do MySQL 9.6.0 (janeiro de 2026) aconteceu nos bastidores da integridade referencial. Antes, restrições de chave estrangeira (foreign keys) e operações em cascata eram tratadas diretamente dentro do motor InnoDB.",
+        "A partir do 9.6, essa responsabilidade passou para a camada SQL do servidor MySQL. O ganho prático é claro: alterações propagadas por cascatas passam a ficar visíveis, registradas de forma mais abrangente no binary log (binlog) e corretamente replicadas. Quem precisar do comportamento antigo pode recorrer à variável innodb_native_foreign_keys. Já no MySQL 9.7.0 (abril de 2026), essa mudança permitiu ativar triggers BEFORE e AFTER em linhas filhas afetadas por CASCADE ou SET NULL por meio da variável de sessão enable_cascade_triggers."
+      ]
+    },
+    {
+      "heading": "Recursos do Enterprise que chegaram ao Community",
+      "paragraphs": [
+        "A edição Community do MySQL 9.7.0 recebeu um pacote robusto de ferramentas de otimização, modelagem híbrida e observabilidade que antes exigiam edição Enterprise:"
+      ],
+      "bulletPoints": [
+        "Hypergraph Optimizer: otimizador de consultas baseado em hipergrafos, agora ativável na versão Community via optimizer_switch='hypergraph_optimizer=on'.",
+        "JSON Duality Views com escrita: além de definições DDL, o Community Server passa a aceitar operações DML (INSERT, UPDATE e DELETE) sobre visões de dualidade JSON, inclusive com colunas auto-incremento e tags de permissão por tabela (introduzidas no 9.6).",
+        "Observabilidade aberta: o componente de Telemetry e componentes de métricas do Replication Applier e do Group Replication passam a integrar a edição Community, somando-se ao suporte atualizado ao OpenTelemetry (opentelemetry-cpp 1.23.0)."
+      ]
+    },
+    {
+      "heading": "Segurança, contêineres e auditoria modular",
+      "paragraphs": [
+        "No campo operacional, o 9.6 introduziu a opção container_aware para respeitar automaticamente limites de CPU e memória de contêineres, além de mover as funções legadas MD5() e SHA1() para o componente separado classic_hashing, desencorajando hashes obsoletos por padrão. O 9.7 ampliou essa percepção de recursos ao suportar o controlador cgroup cpuset-cpus.",
+        "Na parte de autenticação e auditoria, o plug-in caching_sha2_password ganhou suporte opcional ao formato PBKDF2 com SHA-512, e o novo Audit Log baseado em componentes recebeu rotação por tempo (audit_log.rotate_on_time) e recuperação automática contra filtros inválidos na inicialização — evitando que um erro de configuração impeça o servidor de subir ou deixe eventos críticos sem registro."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "MySQL 8.0 Release Notes (End of Life at 8.0.46)",
+      "publisher": "Oracle MySQL Documentation",
+      "url": "https://dev.mysql.com/doc/relnotes/mysql/8.0/en/",
+      "verifiedAt": "2026-12-25"
+    },
+    {
+      "title": "Changes in MySQL 9.6.0 (2026-01-20)",
+      "publisher": "Oracle MySQL Documentation",
+      "url": "https://dev.mysql.com/doc/relnotes/mysql/9.7/en/news-9-6-0.html",
+      "verifiedAt": "2026-12-25"
+    },
+    {
+      "title": "Changes in MySQL 9.7.0 (2026-04-21)",
+      "publisher": "Oracle MySQL Documentation",
+      "url": "https://dev.mysql.com/doc/relnotes/mysql/9.7/en/news-9-7-0.html",
+      "verifiedAt": "2026-12-25"
+    }
+  ]
+}

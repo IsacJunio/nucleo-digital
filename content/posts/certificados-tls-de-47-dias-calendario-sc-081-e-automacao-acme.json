@@ -1,0 +1,82 @@
+{
+  "slug": "certificados-tls-de-47-dias-calendario-sc-081-e-automacao-acme",
+  "topicSlug": "dicas-de-informatica",
+  "title": "Certificados TLS de 47 dias: o novo calendário da web e por que automatizar com ACME",
+  "subtitle": "Com a primeira redução para 200 dias já em vigor desde março de 2026 e o corte da Let's Encrypt para 64 dias em fevereiro de 2027, renovar HTTPS manualmente ficou inviável.",
+  "summary": "Entenda o cronograma oficial da Ballot SC-081v3 do CA/Browser Forum (200, 100 e 47 dias), a transição da Let's Encrypt para 64 e 45 dias e o que ajustar agora com ACME e ARI para evitar quedas de site.",
+  "publishedAt": "2026-12-25",
+  "readingTimeMinutes": 5,
+  "tags": ["TLS", "HTTPS", "Segurança", "Automação"],
+  "featured": false,
+  "coverImage": {
+    "src": "/images/certificados-tls-de-47-dias-calendario-sc-081-e-automacao-acme.jpg",
+    "alt": "Diagrama editorial minimalista em âmbar mostrando um cadeado central cercado por um anel circular de renovação contínua conectado a servidores e escudos de navegador",
+    "caption": "Certificados de vida curta exigem renovação automatizada via ACME e ARI para evitar indisponibilidades."
+  },
+  "keyTakeaways": [
+    "Desde 15 de março de 2026, certificados TLS públicos têm validade máxima de 200 dias; o teto cai para 100 dias em março de 2027 e para 47 dias em março de 2029.",
+    "A Let's Encrypt vai reduzir seus certificados padrão de 90 para 64 dias já em 10 de fevereiro de 2027, chegando a 45 dias em fevereiro de 2028.",
+    "O tempo de reaproveitamento da validação de domínio (DCV) também encolhe até 10 dias no CA/B Forum; automação com ACME e suporte a ARI deixa de ser opcional."
+  ],
+  "sections": [
+    {
+      "heading": "O cronograma oficial da Ballot SC-081v3",
+      "paragraphs": [
+        "Em 11 de abril de 2025, o CA/Browser Forum aprovou com folga a Ballot SC-081v3 (proposta pela Apple e apoiada por Google, Microsoft, Mozilla e 25 autoridades certificadoras, sem votos contrários). A norma estabelece um calendário progressivo que reduz tanto a validade máxima dos certificados TLS públicos quanto o prazo em que uma validação de domínio pode ser reaproveitada:",
+        "Vale notar que a regra não revoga certificados já emitidos — ela se aplica a cada nova emissão ou renovação a partir de cada marco."
+      ],
+      "bulletPoints": [
+        "Até 14 de março de 2026: validade máxima e reuso de validação de domínio (DCV) de 398 dias.",
+        "15 de março de 2026 (já em vigor): máximo de 200 dias de validade e 200 dias de reuso de DCV (além de 398 dias para dados organizacionais OV/EV).",
+        "15 de março de 2027: máximo de 100 dias de validade e 100 dias de reuso de DCV.",
+        "15 de março de 2029: máximo de 47 dias de validade e apenas 10 dias de reuso de validação de domínio."
+      ]
+    },
+    {
+      "heading": "Por que certificados mais curtos aumentam a segurança",
+      "paragraphs": [
+        "Um certificado digital registra uma fotografia do estado de um domínio em determinado instante. Quanto mais tempo ele permanece válido, maior o risco de chaves privadas vazadas, domínios expirados ou emissões incorretas continuarem confiáveis na internet.",
+        "Além disso, mecanismos reativos de revogação (como CRLs e OCSP) sofrem com problemas históricos de confiabilidade, latência e privacidade — muitos navegadores acabam ignorando verificações lentas. Encurtar o ciclo de vida resolve o problema de forma proativa e ainda facilita migrações criptográficas urgentes, como a transição pós-quântica."
+      ]
+    },
+    {
+      "heading": "Atenção ao prazo próximo da Let's Encrypt",
+      "paragraphs": [
+        "Quem usa a Let's Encrypt precisa se preparar antes mesmo de março de 2027. Em comunicado de outubro de 2026, a organização confirmou que, a partir de 10 de fevereiro de 2027, todos os certificados padrão passarão de 90 para 64 dias de validade — e o plano oficial prevê cair para 45 dias em fevereiro de 2028 (além do perfil opcional de 6 dias já disponível).",
+        "O período de reuso de autorização também encolhe de 30 para 10 dias (e depois 7 horas em 2028). Para quem renova usando scripts manuais com datas fixas, esse é o principal ponto de falha."
+      ]
+    },
+    {
+      "heading": "Checklist prático para evitar quedas de HTTPS",
+      "paragraphs": [
+        "Seja em um blog pessoal, em uma API ou em infraestrutura corporativa, algumas medidas simples evitam sustos com certificados vencidos:"
+      ],
+      "bulletPoints": [
+        "Adote clientes ACME atualizados com suporte a ARI (ACME Renewal Information), permitindo que a própria autoridade informe a janela ideal de renovação.",
+        "Procure números fixos antigos (como 60, 80 ou 83 dias) em crontabs, scripts e runbooks — substitua pela regra de renovar em cerca de 2/3 da validade total.",
+        "Automatize também o recarregamento do servidor web/proxy (Nginx, Caddy, Apache ou balanceador) após a troca do arquivo e configure alertas para falhas de renovação.",
+        "Mapeie onde existem certificados escondidos (appliances internos, gateways VPN e balanceadores antigos) antes da janela de 100 dias em março de 2027."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ballot SC081v3: Introduce Schedule of Reducing Validity and Data Reuse Periods",
+      "publisher": "CA/Browser Forum",
+      "url": "https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/",
+      "verifiedAt": "2026-12-25"
+    },
+    {
+      "title": "64-Day Certificate Lifetimes Coming Feb 2027",
+      "publisher": "Let's Encrypt Blog",
+      "url": "https://letsencrypt.org/2026/10/07/64-day-certs",
+      "verifiedAt": "2026-12-25"
+    },
+    {
+      "title": "TLS Certificate Lifetimes Will Officially Reduce to 47 Days",
+      "publisher": "DigiCert Blog",
+      "url": "https://www.digicert.com/blog/tls-certificate-lifetimes-will-officially-reduce-to-47-days",
+      "verifiedAt": "2026-12-25"
+    }
+  ]
+}

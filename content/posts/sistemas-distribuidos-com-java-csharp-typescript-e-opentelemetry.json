@@ -1,0 +1,87 @@
+{
+  "slug": "sistemas-distribuidos-com-java-csharp-typescript-e-opentelemetry",
+  "topicSlug": "ideias-sistemas",
+  "title": "Ideias de sistemas web e distribuídos com TypeScript, Java, C# e OpenTelemetry",
+  "subtitle": "Projetos concretos para dominar APIs corporativas, comunicação em tempo real, tipagem ponta a ponta e observabilidade independente de fornecedor.",
+  "summary": "Confira três ideias completas de sistemas para desenvolver com Java (Spring Boot), C# (ASP.NET Core) e TypeScript, todas instrumentadas com OpenTelemetry para rastrear traces, métricas e logs.",
+  "publishedAt": "2026-12-25",
+  "readingTimeMinutes": 5,
+  "tags": ["TypeScript", "Java", "C#", "OpenTelemetry"],
+  "featured": false,
+  "keyTakeaways": [
+    "Java com Spring Boot continua forte em sistemas transacionais de estoque, faturamento e microsserviços autônomos com métricas e health checks integrados.",
+    "C# com ASP.NET Core oferece uma stack unificada (Minimal APIs, gRPC, SignalR em tempo real e Blazor) sobre o servidor multiplataforma Kestrel.",
+    "Instrumentar qualquer projeto com OpenTelemetry permite trocar o backend de observabilidade (como Jaeger ou Prometheus) sem reescrever o código da aplicação."
+  ],
+  "sections": [
+    {
+      "heading": "1. Em Java (Spring Boot): Gestão de pedidos e estoque orientado a eventos",
+      "paragraphs": [
+        "O Spring Boot simplifica a criação de serviços Java autônomos com servidor embutido (Tomcat, Jetty ou Undertow), dependências starter e recursos prontos para produção como health checks, métricas e configuração externalizada.",
+        "Uma ideia sólida de sistema é uma central de pedidos e reserva de estoque multi-depósito:"
+      ],
+      "bulletPoints": [
+        "Endpoints REST para catálogo, criação de pedidos e controle de idempotência (evitando cobranças ou reservas duplicadas em retries).",
+        "Máquina de estados clara para o pedido (criado, reservado, pago, enviado, cancelado) com registro de auditoria.",
+        "Separação opcional entre API de pedidos e worker de notificações, simulando desacoplamento entre serviços."
+      ]
+    },
+    {
+      "heading": "2. Em C# (ASP.NET Core): Central de atendimento e painel em tempo real",
+      "paragraphs": [
+        "O ASP.NET Core reúne em uma única plataforma multiplataforma e de código aberto o servidor HTTP Kestrel, injeção de dependência nativa, Minimal APIs enxutas, suporte a gRPC e SignalR para comunicação bidirecional em tempo real.",
+        "Para explorar esses recursos juntos, uma ótima ideia é construir uma central de chamados e alertas ao vivo:"
+      ],
+      "bulletPoints": [
+        "Minimal APIs para abertura, atribuição e fechamento de tickets com autenticação e autorização embutidas.",
+        "Hubs SignalR atualizando instantaneamente o painel de atendentes quando o status ou prioridade de um chamado muda.",
+        "Um serviço interno em gRPC para registrar métricas rápidas de SLA ou consultar dados em outro módulo .NET."
+      ]
+    },
+    {
+      "heading": "3. Em TypeScript: Encurtador de links com analytics e dashboard tipado",
+      "paragraphs": [
+        "Segundo o TypeScript Handbook, o principal objetivo do TypeScript é atuar como verificador estático de tipos antes mesmo da execução, reduzindo erros sutis quando aplicações JavaScript crescem no frontend e no backend.",
+        "Um projeto versátil e completo é um encurtador de URLs corporativo com painel de métricas:"
+      ],
+      "bulletPoints": [
+        "Contratos de API compartilhados (tipos de requisição, resposta e filtros de data) entre o frontend web e o servidor Node.js.",
+        "Redirecionamento HTTP rápido (302/307) com expiração de links, proteção básica contra abuso e contagem assíncrona de cliques por dia e origem.",
+        "Painel responsivo com busca, criação em lote, edição de slugs amigáveis e visualização limpa de acessos."
+      ]
+    },
+    {
+      "heading": "O diferencial de portfólio: OpenTelemetry desde o primeiro dia",
+      "paragraphs": [
+        "Em vez de deixar monitoramento para depois, adote OpenTelemetry (OTel) em qualquer um desses projetos. O OTel é um framework open source neutro em relação a fornecedores que padroniza a geração, coleta e exportação de três sinais fundamentais — traces distribuídos, métricas e logs.",
+        "Com ele, você instrumenta o código em Java, C#, TypeScript, Go ou Python uma única vez e envia os dados para ferramentas abertas (como Prometheus e Jaeger) ou serviços gerenciados. Para quem estuda arquitetura de sistemas, conseguir visualizar exatamente quanto tempo uma requisição gastou no proxy, na API e no banco de dados transforma um CRUD comum em um projeto de nível profissional."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Spring Boot Official Project Page",
+      "publisher": "Spring (Broadcom)",
+      "url": "https://spring.io/projects/spring-boot",
+      "verifiedAt": "2026-12-25"
+    },
+    {
+      "title": "Overview of ASP.NET Core",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/overview?view=aspnetcore-11.0",
+      "verifiedAt": "2026-12-25"
+    },
+    {
+      "title": "The TypeScript Handbook",
+      "publisher": "TypeScript Official Documentation",
+      "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+      "verifiedAt": "2026-12-25"
+    },
+    {
+      "title": "What is OpenTelemetry?",
+      "publisher": "OpenTelemetry Official Documentation",
+      "url": "https://opentelemetry.io/docs/what-is-opentelemetry/",
+      "verifiedAt": "2026-12-25"
+    }
+  ]
+}

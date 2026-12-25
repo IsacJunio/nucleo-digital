@@ -1,0 +1,65 @@
+{
+  "slug": "speculative-decoding-e-kv-cache-como-acelerar-llms",
+  "topicSlug": "como-funciona-ia",
+  "title": "Speculative decoding e KV cache: como acelerar LLMs sem mudar a resposta",
+  "subtitle": "Entenda como a técnica de rascunho e verificação paralela aproveita melhor a GPU na fase de decodificação preservando a distribuição exata do modelo principal.",
+  "summary": "Descubra por que gerar texto token por token subutiliza GPUs modernas e como o speculative decoding — com modelos draft, MTP, EAGLE-3 ou DFlash — multiplica a velocidade de inferência sem degradar a qualidade.",
+  "publishedAt": "2026-12-25",
+  "readingTimeMinutes": 5,
+  "tags": ["Inferência", "LLM", "Performance", "GPU"],
+  "featured": false,
+  "keyTakeaways": [
+    "Na decodificação autorregressiva comum, gerar K tokens exige K execuções seriais do modelo grande, limitadas principalmente pela largura de banda de memória.",
+    "No speculative decoding, um rascunhador rápido propõe D tokens e o modelo alvo verifica todos em uma única passagem paralela, aceitando apenas os que correspondem à sua própria distribuição.",
+    "A escolha entre modelo draft externo, camadas MTP nativas, cabeças paralelas (DFlash/DSpark) ou n-gramas depende do tamanho do lote (batch), do tamanho do grupo de atenção e da repetição do texto."
+  ],
+  "sections": [
+    {
+      "heading": "Por que gerar texto em LLMs costuma ser lento",
+      "paragraphs": [
+        "Quando um modelo de linguagem gera uma resposta, a inferência se divide em prefill (processamento paralelo do prompt) e decode (geração autorregressiva de um token por vez). Mesmo usando KV cache para reaproveitar chaves e valores de atenção já calculados, cada novo token obriga a GPU a ler novamente os pesos do modelo inteiro da memória.",
+        "Em lotes pequenos — típicos de chats interativos, assistentes de código e agentes — o hardware passa mais tempo esperando dados saírem da memória (memory-bound) do que realizando cálculos aritméticos. Em outras palavras, verificar vários tokens candidatos de uma só vez custa quase o mesmo tempo de leitura de pesos que gerar um único token."
+      ]
+    },
+    {
+      "heading": "O ciclo rascunho-e-verificação",
+      "paragraphs": [
+        "Proposto formalmente por Leviathan, Kalman e Matias no paper apresentado na ICML 2023, o speculative decoding parte de duas observações simples: muitos trechos de linguagem têm continuações previsíveis, e verificar tokens em paralelo é bem mais barato do que gerá-los em série.",
+        "A cada iteração, um mecanismo leve (draft) propõe D tokens à frente. Em seguida, o modelo alvo (target) avalia todos os D candidatos em um único passo paralelo, mantendo o prefixo aceito até o primeiro ponto de divergência — e ainda produzindo um novo token de correção nessa posição. Sem relaxar o critério de aceitação, o resultado final preserva a mesma distribuição matemática da decodificação padrão."
+      ]
+    },
+    {
+      "heading": "Mecanismos modernos de rascunho na prática",
+      "paragraphs": [
+        "Em guia técnico publicado em setembro de 2026 pela engenharia da NVIDIA, são comparadas as principais abordagens de rascunho disponíveis em produção, cada uma equilibrando taxa de aceitação (AL), memória extra e latência de proposta:"
+      ],
+      "bulletPoints": [
+        "Modelo draft externo: um LLM menor separado (ex.: 4B rascunhando para um alvo de 122B). Atinge alta aceitação em D maior, mas exige pesos próprios e um KV cache adicional completo.",
+        "MTP (Multi-Token Prediction) e EAGLE-3: camadas auxiliares acopladas ao modelo alvo que reaproveitam seus estados ocultos (hidden states), reduzindo drasticamente o custo de memória e ativação; MTP costuma ser treinado junto ao modelo base.",
+        "DFlash e DSpark: cabeças pós-treinadas que geram D tokens em um único passo paralelo (reduzindo lançamentos seriais de kernel), com DSpark adicionando uma leve correção sequencial do tipo Markov.",
+        "Métodos Suffix / n-gram: não usam modelo neural nem memória de ativação extra; reaproveitam padrões já vistos no fluxo de tokens e brilham em tarefas muito repetitivas, como edição de código ou citações."
+      ]
+    },
+    {
+      "heading": "O papel do KV cache e do comprimento D",
+      "paragraphs": [
+        "Acelerar a inferência não significa aumentar D indefinidamente. Segundo as diretrizes de co-design da NVIDIA, quando a camada de atenção domina o tempo de decodificação em contextos longos, o ponto inicial ideal de rascunho depende de G (quantas cabeças de query compartilham uma cabeça de KV): a intensidade aritmética cresce para 2 × G × (1 + D), e kernels de atenção modernos costumam saturar perto de G × (1 + D) = 128.",
+        "Ultrapassar esse limite sem alinhar aos múltiplos de bloco (tiles de 128) subutiliza a GPU e pode até reduzir a velocidade final, já que o comprimento médio de aceitação (AL) cresce de forma sublinear conforme D aumenta. Além disso, sempre que o modelo principal passa por fine-tuning, é essencial remedir o AL em benchmarks realistas (como o SPEED-Bench) e, se necessário, realinhar o rascunhador."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Co-Designing AI Models Using Speculative Decoding for Faster LLM Inference",
+      "publisher": "NVIDIA Technical Blog",
+      "url": "https://developer.nvidia.com/blog/co-designing-ai-models-using-speculative-decoding-for-faster-llm-inference/",
+      "verifiedAt": "2026-12-25"
+    },
+    {
+      "title": "Fast Inference from Transformers via Speculative Decoding (arXiv:2211.17192)",
+      "publisher": "arXiv (ICML 2023)",
+      "url": "https://arxiv.org/abs/2211.17192",
+      "verifiedAt": "2026-12-25"
+    }
+  ]
+}
