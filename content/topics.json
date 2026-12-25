@@ -54,5 +54,11 @@
       "redes",
       "produtividade"
     ]
+  },
+  {
+    "slug": "ideias-sistemas",
+    "title": "Ideias de sistema com varios tipos de linguagens",
+    "shortTitle": "Informática",
+    "description": "Ideias para fazer de sistemas",
   }
 ]
